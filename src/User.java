@@ -8,29 +8,32 @@ public class User extends JFrame {
     private Cursor crsr;
 
     public void user_body(){
-        cart = new JButton();
-        cart = new JButton("Items");
+        crsr = new Cursor(Cursor.HAND_CURSOR);
+
+        cart = new JButton("Your Cart");
         cart.setBounds(300, 150, 150, 30);
         cart.setCursor(crsr);
         c.add(cart);
         
-        user_item = new JButton();
         user_item = new JButton("Items");
-        user_item.setBounds(300, 150, 150, 30);
+        user_item.setBounds(300, 200, 150, 30);
         user_item.setCursor(crsr);
         c.add(user_item);
 
-        order = new JButton();
-        order = new JButton("Items");
-        order.setBounds(300, 150, 150, 30);
+        order = new JButton("Start Shopping");
+        order.setBounds(300, 250, 150, 30);
         order.setCursor(crsr);
         c.add(order);
 
-        offers = new JButton();
-        offers = new JButton("Items");
-        offers.setBounds(300, 150, 150, 30);
+        offers = new JButton("Your Offer");
+        offers.setBounds(300, 300, 150, 30);
         offers.setCursor(crsr);
         c.add(offers);
+
+        helpline = new JButton("Helpline");
+        helpline.setBounds(300, 350, 150, 30);
+        helpline.setCursor(crsr);
+        c.add(helpline);
 
     }
     User(Login lg){
