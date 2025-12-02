@@ -82,5 +82,30 @@ public class LoginPage extends JPanel {
                 frame.showPage("user");
             }
         });
+
+        sign.addActionListener(ae -> {
+            String s1 = user_tf.getText();
+            String s2 = new String(pass_tf.getPassword());
+
+            if (s1.isEmpty() || s2.isEmpty()) {
+                JOptionPane.showMessageDialog(null, "Something is error!");
+            }
+            else if (s1.equals("admin") && s2.equals("123")) {
+                JOptionPane.showMessageDialog(null, "Please Login");
+
+                user_tf.setText(null);
+                pass_tf.setText(null);
+            }
+            else if (s1.equals("admin")) {
+                JOptionPane.showMessageDialog(null, "Wrong password!");
+                user_tf.setText(null);
+                pass_tf.setText(null);
+            }
+            else {
+                JOptionPane.showMessageDialog(null, "Created an account");
+                user_tf.setText(null);
+                pass_tf.setText(null);
+            }
+        });
     }
 }
