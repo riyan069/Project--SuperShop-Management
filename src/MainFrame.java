@@ -5,7 +5,6 @@ public class MainFrame extends JFrame {
 
     CardLayout card;
     JPanel mainPanel;
-
     LoginPage loginPage;
     UserPage userPage;
     AdminPage adminPage;
