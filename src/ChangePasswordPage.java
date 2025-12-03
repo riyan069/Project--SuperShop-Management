@@ -12,7 +12,7 @@ public class ChangePasswordPage extends JPanel {
     public ChangePasswordPage(MainFrame frame) {
 
         setLayout(null);
-        setBackground(Color.BLACK);
+        setBackground(Color.decode("#0c382b"));
 
         fnt = new Font("MV Boli", Font.PLAIN, 18);
 

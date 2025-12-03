@@ -8,7 +8,7 @@ public class AdminPage extends JPanel {
 
     public AdminPage(MainFrame frame) {
         setLayout(null);
-        setBackground(Color.BLACK);
+        setBackground(Color.decode("#0c382b"));
 
         crsr = new Cursor(Cursor.HAND_CURSOR);
 
