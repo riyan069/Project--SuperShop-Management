@@ -5,20 +5,27 @@ import java.awt.event.MouseEvent;
 
 public class UserItemCategory extends JPanel {
 
-    private Font font;
+    private Font fnt;
+    private JLabel header;
 
     public UserItemCategory(MainFrame frame) {
 
         setLayout(null);
         setBackground(Color.decode("#0c382b"));
 
-        font = new Font("Segoe UI", Font.PLAIN, 20);
+        fnt = new Font("Segoe UI", Font.PLAIN, 20);
+
+        header =  new JLabel("Choose Your Shopping Category");
+        header.setBounds(220, 100, 400, 30);
+        header.setFont(new Font("Segoe UI", Font.PLAIN, 25));
+        header.setForeground(Color.white);
+        add(header);
 
         int left1 = 150;
-        int upper1 = 150;
+        int upper1 = 200;
 
         int left2 = 430;
-        int upper2 = 150;
+        int upper2 = 200;
 
         int gap = 60;
 
@@ -52,7 +59,7 @@ public class UserItemCategory extends JPanel {
         JButton btn = new JButton(name, icon);
 
         btn.setBounds(x, y, 260, 45);
-        btn.setFont(font);
+        btn.setFont(fnt);
         btn.setForeground(Color.WHITE);
         btn.setHorizontalAlignment(SwingConstants.LEFT);
         btn.setIconTextGap(12);
@@ -73,7 +80,7 @@ public class UserItemCategory extends JPanel {
             @Override
             public void mouseExited(MouseEvent e) {
                 btn.setForeground(new Color(204, 255, 255));
-                btn.setFont(font);
+                btn.setFont(fnt);
             }
         });
 

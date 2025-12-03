@@ -1,9 +1,10 @@
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public class ChangePasswordPage extends JPanel {
 
-    private JLabel old_label, new_label, re_label;
     private JPasswordField old_pass, new_pass, re_pass;
     private JButton save;
     private Font fnt;
@@ -14,44 +15,32 @@ public class ChangePasswordPage extends JPanel {
         setLayout(null);
         setBackground(Color.decode("#0c382b"));
 
-        fnt = new Font("MV Boli", Font.PLAIN, 18);
-
-        old_label = new JLabel("Enter old pass:");
-        old_label.setBounds(200, 150, 200, 100);
-        old_label.setFont(fnt);
-        old_label.setForeground(Color.WHITE);
-        add(old_label);
-
-        old_pass = new JPasswordField();
-        old_pass.setBounds(350, 188, 200, 30);
-        add(old_pass);
-
-        new_label = new JLabel("Enter new pass:");
-        new_label.setBounds(200, 200, 200, 100);
-        new_label.setFont(fnt);
-        new_label.setForeground(Color.WHITE);
-        add(new_label);
-
-        new_pass = new JPasswordField();
-        new_pass.setBounds(350, 238, 200, 30);
-        add(new_pass);
-
-        re_label = new JLabel("Re-enter new pass:");
-        re_label.setBounds(200, 250, 200, 100);
-        re_label.setFont(fnt);
-        re_label.setForeground(Color.WHITE);
-        add(re_label);
-
-        re_pass = new JPasswordField();
-        re_pass.setBounds(350, 288, 200, 30);
-        add(re_pass);
-
         crsr = new Cursor(Cursor.HAND_CURSOR);
+        fnt = new Font("Segoe UI", Font.PLAIN, 18);
 
-        save = new JButton("Save");
-        save.setBounds(450, 350, 100, 30);
-        save.setCursor(crsr);
-        add(save);
+        JLabel title = new JLabel("Change Password", SwingConstants.CENTER);
+        title.setFont(new Font("Segoe UI", Font.BOLD, 28));
+        title.setForeground(new Color(190, 255, 230));
+        title.setBounds(0, 50, 800, 40);
+        add(title);
+
+        int lbl_x = 200;
+        int field_x = 400;
+        int y = 150;
+        int gap = 70;
+        int fieldWidth = 200;
+        int fieldHeight = 35;
+
+        JLabel old_label = createLabel("old", "Enter old password:", lbl_x, y);
+        old_pass = createPasswordField(field_x, y, fieldWidth, fieldHeight);
+
+        JLabel new_label = createLabel("new", "Enter new password:", lbl_x, y + gap);
+        new_pass = createPasswordField(field_x, y + gap, fieldWidth, fieldHeight);
+
+        JLabel re_label = createLabel("re", "Re-enter new password:", lbl_x, y + gap * 2);
+        re_pass = createPasswordField(field_x, y + gap * 2, fieldWidth, fieldHeight);
+
+        save = createButton("Save", 350 + 30);
 
         save.addActionListener(e -> {
             String oldp = new String(old_pass.getPassword());
@@ -59,11 +48,11 @@ public class ChangePasswordPage extends JPanel {
             String rep = new String(re_pass.getPassword());
 
             if (!oldp.equals("123")) {
-                JOptionPane.showMessageDialog(null, "Old password wrong!");
+                JOptionPane.showMessageDialog(null, "Old password is wrong!");
             } else if (!newp.equals(rep)) {
                 JOptionPane.showMessageDialog(null, "New passwords do not match!");
             } else {
-                JOptionPane.showMessageDialog(null, "Password changed!");
+                JOptionPane.showMessageDialog(null, "Password changed successfully!");
             }
 
             old_pass.setText("");
@@ -71,6 +60,68 @@ public class ChangePasswordPage extends JPanel {
             re_pass.setText("");
         });
 
+        add(old_label);
+        add(old_pass);
+        add(new_label);
+        add(new_pass);
+        add(re_label);
+        add(re_pass);
+        add(save);
+
         add(new BackButton(frame, "admin"));
+    }
+
+    private JLabel createLabel(String srt, String text, int x, int y) {
+        JLabel lbl = new JLabel(text);
+        if (srt.equals("re")) {
+            lbl.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        } else {
+            lbl.setFont(fnt);
+        }
+
+        lbl.setForeground(Color.WHITE);
+        lbl.setBounds(x, y, 200, 30);
+        return lbl;
+    }
+
+    private JPasswordField createPasswordField(int x, int y, int width, int height) {
+        JPasswordField pf = new JPasswordField();
+        pf.setBounds(x, y, width, height);
+        pf.setFont(fnt);
+        pf.setBackground(new Color(30, 40, 40));
+        pf.setForeground(Color.WHITE);
+        pf.setBorder(BorderFactory.createLineBorder(new Color(0, 160, 120), 2));
+        pf.setCaretColor(Color.WHITE);
+        return pf;
+    }
+
+    private JButton createButton(String text, int y) {
+        JButton btn = new JButton(text);
+        btn.setBounds(300, y, 200, 45);
+        btn.setFont(new Font("Segoe UI", Font.BOLD, 18));
+        btn.setForeground(Color.WHITE);
+        btn.setBackground(new Color(0, 130, 90));
+        btn.setBorder(BorderFactory.createLineBorder(new Color(0, 160, 120), 2));
+        btn.setOpaque(true);
+        btn.setCursor(crsr);
+        btn.setFocusPainted(false);
+
+        btn.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                btn.setBackground(new Color(0, 180, 120));
+                btn.setBorder(BorderFactory.createLineBorder(new Color(0, 220, 160), 3));
+                btn.setFont(btn.getFont().deriveFont(Font.BOLD, 19f));
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                btn.setBackground(new Color(0, 130, 90));
+                btn.setBorder(BorderFactory.createLineBorder(new Color(0, 160, 120), 2));
+                btn.setFont(fnt);
+            }
+        });
+
+        return btn;
     }
 }
