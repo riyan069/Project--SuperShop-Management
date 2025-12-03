@@ -5,10 +5,14 @@ public class MainFrame extends JFrame {
 
     CardLayout card;
     JPanel mainPanel;
-    LoginPage loginPage;
+    ChooseLoginPage chooseLoginPage;
+    AdminLogin adminLogin;
+    UserLogin userLogin;
     UserPage userPage;
     AdminPage adminPage;
     ChangePasswordPage changePasswordPage;
+
+
 
     public MainFrame() {
         setTitle("Super Shop");
@@ -20,12 +24,17 @@ public class MainFrame extends JFrame {
         card = new CardLayout();
         mainPanel = new JPanel(card);
 
-        loginPage = new LoginPage(this);
+        chooseLoginPage = new ChooseLoginPage(this);
+        adminLogin = new AdminLogin(this);
+        userLogin = new UserLogin(this);
         userPage = new UserPage(this);
         adminPage = new AdminPage(this);
         changePasswordPage = new ChangePasswordPage(this);
 
-        mainPanel.add(loginPage, "login");
+
+        mainPanel.add(chooseLoginPage, "choose");
+        mainPanel.add(adminLogin, "adminLogin");
+        mainPanel.add(userLogin, "userLogin");
         mainPanel.add(userPage, "user");
         mainPanel.add(adminPage, "admin");
         mainPanel.add(changePasswordPage, "changePass");
@@ -33,7 +42,7 @@ public class MainFrame extends JFrame {
         add(mainPanel);
         setVisible(true);
 
-        card.show(mainPanel, "login");
+        card.show(mainPanel, "choose");
     }
 
     public void showPage(String name) {

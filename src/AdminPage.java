@@ -26,6 +26,6 @@ public class AdminPage extends JPanel {
 
         settings.addActionListener(e -> frame.showPage("changePass"));
 
-        add(new BackButton(frame, "login"));
+        add(new BackButton(frame, "adminLogin"));
     }
 }

@@ -1,8 +1,7 @@
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.*;
 
-public class LoginPage extends JPanel {
+public class UserLogin extends JPanel {
     private Image bgImg;
     private JLabel user_label, pass_label, background, userIcon,passIcon,clrIcon,qt_label;
     private JTextField user_tf;
@@ -12,7 +11,7 @@ public class LoginPage extends JPanel {
     private Cursor crsr;
     private Container c;
 
-    public LoginPage(MainFrame frame) {
+    public UserLogin(MainFrame frame) {
 
         setLayout(null);
         setBackground(Color.decode("#0c382b"));
@@ -44,7 +43,7 @@ public class LoginPage extends JPanel {
 //        pass_label = new JLabel("pass");
 //        pass_label.setBounds(450, 200, 100, 100);
 //        pass_label.setFont(fnt);
-//        pass_label.setForeground(Color.WHITE);
+//        pass_label.setForeground(Color.WHITE);ffffffff
 //        add(pass_label);
 
         ImageIcon picon = new ImageIcon("images/pass_icon2.png");
@@ -168,15 +167,16 @@ public class LoginPage extends JPanel {
             }
         });
 
-        fnt = new Font("MV Boli", Font.PLAIN, 15);
+        qt_font = new Font("MV Boli", Font.PLAIN, 15);
 
         qt_label = new JLabel("“More Than Shopping — It’s Smart, It’s Fast, It’s Yours!”");
         qt_label.setBounds(220, 546, 400, 30);
-        qt_label.setFont(fnt);
+        qt_label.setFont(qt_font);
         qt_label.setForeground(Color.decode("#00b359"));
         add(qt_label);
 
 
+        add(new BackButton(frame, "choose"));
         add(background);
     }
 }

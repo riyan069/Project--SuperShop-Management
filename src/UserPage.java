@@ -33,6 +33,6 @@ public class UserPage extends JPanel {
         helpline.setBounds(300, 350, 150, 30);
         add(helpline);
 
-        add(new BackButton(frame, "login"));
+        add(new BackButton(frame, "userLogin"));
     }
 }
