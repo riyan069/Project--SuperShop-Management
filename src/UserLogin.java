@@ -7,7 +7,7 @@ public class UserLogin extends JPanel {
     private JTextField user_tf;
     private JPasswordField pass_tf;
     private JButton sbmt, clr, sign;
-    private Font fnt, qt_font;
+    private Font fnt, qt_font, btn_fnt;
     private Cursor crsr;
     private Container c;
 
@@ -80,14 +80,17 @@ public class UserLogin extends JPanel {
             pass_tf.setText("");
         });
 
+        btn_fnt = new Font("Segoe UI", Font.BOLD, 14);
 
         sbmt = new JButton("Login");
         sbmt.setBounds(470, 300, 100, 30);
+        sbmt.setFont(btn_fnt);
         sbmt.setCursor(crsr);
         add(sbmt);
 
         sign = new JButton("Sign up");
         sign.setBounds(600, 300, 100, 30);
+        sign.setFont(btn_fnt);
         sign.setCursor(crsr);
         add(sign);
 
@@ -100,12 +103,8 @@ public class UserLogin extends JPanel {
             if (s1.isEmpty() || s2.isEmpty()) {
                 JOptionPane.showMessageDialog(null, "Something is error!");
             }
-            else if (s1.equals("admin") && s2.equals("123")) {
-                JOptionPane.showMessageDialog(null, "Logged in as Admin");
-                frame.showPage("admin");
-            }
-            else if (s1.equals("admin")) {
-                JOptionPane.showMessageDialog(null, "Wrong password!");
+            else if(s1.equals("admin")) {
+              JOptionPane.showMessageDialog(null, "Please go to admin login");
             }
             else {
 //                JOptionPane.showMessageDialog(null, "Logged in");

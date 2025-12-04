@@ -31,7 +31,8 @@ public class UserItemCategory extends JPanel {
 
         addCategory(left1, upper1, "Food", "images/cat_images/food_icon.png");
         addCategory(left1, upper1 + gap, "Baby Food", "images/cat_images/baby_icon.png");
-        addCategory(left1, upper1 + gap * 2, "Sports", "images/cat_images/sports_icon.png");
+        addCategory(left1, upper1 + gap * 2, "Grocery", "images/cat_images/grocery_icon.png");
+        addCategory(left1, upper1 + gap * 3, "Sports", "images/cat_images/sports_icon.png");
         addCategory(left2, upper2 , "Beauty & Health", "images/cat_images/beauty_care_icon.png");
         addCategory(left2, upper2 + gap , "Stationaries", "images/cat_images/stationary_icon.png");
         addCategory(left2, upper2 + gap * 2, "Toys", "images/cat_images/toy_icon.png");

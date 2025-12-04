@@ -6,7 +6,7 @@ public class ChooseLoginPage extends JPanel {
 
     private JLabel background, titleLabel,qt_label;
     private JButton adminBtn, userBtn;
-    private Font fnt, qt_font;
+    private Font fnt, qt_font, btn_fnt;
     private Cursor crsr;
 
     private JButton test;
@@ -34,9 +34,11 @@ public class ChooseLoginPage extends JPanel {
         Color normalBg = new Color(153, 255, 204);
         Color textColor = Color.BLACK;
 
+        btn_fnt = new Font("Segoe UI", Font.BOLD, 15);
+
         adminBtn = new JButton("Admin Login");
         adminBtn.setBounds(490, 220, 200, 40);
-//        adminBtn.setFont(new Font("MV Boli", Font.PLAIN, 20));
+        adminBtn.setFont(btn_fnt);
         adminBtn.setCursor(crsr);
         adminBtn.setBackground(normalBg);
         adminBtn.setForeground(textColor);
@@ -45,7 +47,7 @@ public class ChooseLoginPage extends JPanel {
 
         userBtn = new JButton("User Login");
         userBtn.setBounds(490, 300, 200, 40);
-//        userBtn.setFont(new Font("MV Boli", Font.PLAIN, 20));
+        userBtn.setFont(btn_fnt);
         userBtn.setCursor(crsr);
         userBtn.setBackground(normalBg);
         userBtn.setForeground(textColor);
@@ -87,7 +89,7 @@ public class ChooseLoginPage extends JPanel {
         test.setCursor(crsr);
         test.setBackground(normalBg);
         test.setForeground(textColor);
-        add(test);
+//        add(test);
         test.addActionListener(e -> frame.showPage("userItemCat"));
 
 
