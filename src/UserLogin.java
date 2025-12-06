@@ -1,3 +1,5 @@
+import db.UserDAO;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -103,13 +105,15 @@ public class UserLogin extends JPanel {
             if (s1.isEmpty() || s2.isEmpty()) {
                 JOptionPane.showMessageDialog(null, "Something is error!");
             }
-            else if(s1.equals("admin")) {
-              JOptionPane.showMessageDialog(null, "Please go to admin login");
-            }
             else {
-//                JOptionPane.showMessageDialog(null, "Logged in");
-                frame.showPage("user");
+                if (UserDAO.checkLogin(s1,s2)){
+                    frame.showPage("user");
+                }
+                else{
+                    JOptionPane.showMessageDialog(null, "Invalid username/password!");
+                }
             }
+
         });
 
         Color hoverBg = new Color(255, 255, 255); // #0c382b
@@ -138,21 +142,13 @@ public class UserLogin extends JPanel {
             if (s1.isEmpty() || s2.isEmpty()) {
                 JOptionPane.showMessageDialog(null, "Something is error!");
             }
-            else if (s1.equals("admin") && s2.equals("123")) {
-                JOptionPane.showMessageDialog(null, "Please Login");
-
-                user_tf.setText(null);
-                pass_tf.setText(null);
-            }
-            else if (s1.equals("admin")) {
-                JOptionPane.showMessageDialog(null, "Wrong password!");
-                user_tf.setText(null);
-                pass_tf.setText(null);
-            }
             else {
-                JOptionPane.showMessageDialog(null, "Created an account");
-                user_tf.setText(null);
-                pass_tf.setText(null);
+                if (UserDAO.insertUser(s1,s2)){
+                    JOptionPane.showMessageDialog(null, "Account created!");
+                }
+                else {
+                    JOptionPane.showMessageDialog(null, "Error creating account!");
+                }
             }
         });
 

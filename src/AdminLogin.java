@@ -1,3 +1,5 @@
+import db.AdminDAO;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
@@ -96,14 +98,14 @@ public class AdminLogin extends JPanel {
             if (s1.isEmpty() || s2.isEmpty()) {
                 JOptionPane.showMessageDialog(null, "Something is error!");
             }
-            else if (s1.equals("admin") && s2.equals("123")) {
-//                JOptionPane.showMessageDialog(null, "Logged in as Admin");
-                frame.showPage("admin");
-            }
             else{
-                JOptionPane.showMessageDialog(null, "Wrong user or password!");
+                if(AdminDAO.checkLogin(s1,s2)){
+                    frame.showPage("admin");
+                }
+                else{
+                    JOptionPane.showMessageDialog(null, "Invalid admin/password!");
+                }
             }
-
         });
 
         Color hoverBg = new Color(255, 255, 255); // #0c382b

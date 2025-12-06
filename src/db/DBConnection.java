@@ -7,7 +7,7 @@ import java.sql.Statement;
 
 public class DBConnection {
 
-    private static final String url = "jdbc:mysql://127.0.0.1:3306/user_sign";
+    private static final String url = "jdbc:mysql://127.0.0.1:3306/supershop";
     private static final String username = "riyan";
     private static final String password = "Riyan123!";
 
@@ -21,12 +21,13 @@ public class DBConnection {
 
     public static Connection getConnection() {
         try {
-            Connection connection = DriverManager.getConnection(url, username, password);
-            Statement statement = connection.createStatement();
+            return DriverManager.getConnection(url, username, password);
+
         } catch (SQLException e) {
             System.out.println(e.getMessage());
+            return null;
         }
-        return null;
+
     }
 
 
