@@ -30,6 +30,10 @@ public class UserPage extends JPanel {
         helpline = createButton("Helpline", 390);
         logout = createButton("Logout", 470);
 
+        cart.addActionListener(ar -> {
+            frame.showPage("cart");
+        });
+
 
         add(cart);
         add(user_item);

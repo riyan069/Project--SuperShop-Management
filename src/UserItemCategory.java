@@ -29,13 +29,14 @@ public class UserItemCategory extends JPanel {
 
         int gap = 60;
 
-        addCategory(left1, upper1, "Food", "images/cat_images/food_icon.png");
-        addCategory(left1, upper1 + gap, "Baby Food", "images/cat_images/baby_icon.png");
-        addCategory(left1, upper1 + gap * 2, "Grocery", "images/cat_images/grocery_icon.png");
-        addCategory(left1, upper1 + gap * 3, "Sports", "images/cat_images/sports_icon.png");
-        addCategory(left2, upper2 , "Beauty & Health", "images/cat_images/beauty_care_icon.png");
-        addCategory(left2, upper2 + gap , "Stationaries", "images/cat_images/stationary_icon.png");
-        addCategory(left2, upper2 + gap * 2, "Toys", "images/cat_images/toy_icon.png");
+        addCategory(left1, upper1, "Food", "images/cat_images/food_icon.png", frame);
+        addCategory(left1, upper1 + gap, "Baby Food", "images/cat_images/baby_icon.png", frame);
+        addCategory(left1, upper1 + gap * 2, "Grocery", "images/cat_images/grocery_icon.png", frame);
+        addCategory(left1, upper1 + gap * 3, "Sports", "images/cat_images/sports_icon.png", frame);
+        addCategory(left2, upper2 , "Beauty & Health", "images/cat_images/beauty_care_icon.png", frame);
+        addCategory(left2, upper2 + gap , "Stationaries", "images/cat_images/stationary_icon.png", frame);
+        addCategory(left2, upper2 + gap * 2, "Toys", "images/cat_images/toy_icon.png", frame);
+
 
         add(new BackButton(frame, "user"));
         addDesign();
@@ -51,7 +52,7 @@ public class UserItemCategory extends JPanel {
     }
 
 
-    private void addCategory(int x, int y, String name, String imagePath) {
+    private void addCategory(int x, int y, String name, String imagePath, MainFrame frame) {
 
         ImageIcon icon = new ImageIcon(imagePath);
         Image scaledImg = icon.getImage().getScaledInstance(38, 38, Image.SCALE_SMOOTH);
@@ -84,6 +85,34 @@ public class UserItemCategory extends JPanel {
                 btn.setFont(fnt);
             }
         });
+        btn.addActionListener(ae -> {
+            switch (name) {
+                case "Food":
+                    frame.showPage("food");
+                    break;
+                case "Baby Food":
+                    frame.showPage("babyFood");
+                    break;
+                case "Grocery":
+                    frame.showPage("grocery");
+                    break;
+                case "Sports":
+                    frame.showPage("sports");
+                    break;
+                case "Beauty & Health":
+                    frame.showPage("beautyHealth");
+                    break;
+                case "Stationaries":
+                    frame.showPage("stationary");
+                    break;
+                case "Toys":
+                    frame.showPage("toys");
+                    break;
+                default:
+                    System.out.println("Unknown category: " + name);
+            }
+        });
+
 
         add(btn);
     }

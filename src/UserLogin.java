@@ -12,6 +12,7 @@ public class UserLogin extends JPanel {
     private Font fnt, qt_font, btn_fnt;
     private Cursor crsr;
     private Container c;
+    public String userNameLoggoed;
 
     public UserLogin(MainFrame frame) {
 
@@ -107,6 +108,7 @@ public class UserLogin extends JPanel {
             }
             else {
                 if (UserDAO.checkLogin(s1,s2)){
+
                     frame.showPage("user");
                 }
                 else{

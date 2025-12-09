@@ -1,37 +1,69 @@
-import db.Product;
-import db.ProductDAO;
-
 import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.util.List;
 
+import db.Product;
+import db.ProductDAO;
+
 public class ProductPage extends JPanel {
 
-    JTable table;
-    JScrollPane scrollPane;
+    private MainFrame frame;
+    private JTable table;
+    private DefaultTableModel model;
+    private String category;
 
     public ProductPage(MainFrame frame, String category) {
 
-        setLayout(new BorderLayout());
-        setBackground(Color.WHITE);
+        this.frame = frame;
+        this.category = category;
 
-        String[] col = {"Product Name", "Price", "Quantity"};
+        setLayout(new BorderLayout());
+        setBackground(Color.decode("#0c382b"));
+
+        JPanel topPanel = new JPanel(new BorderLayout());
+        topPanel.setBackground(Color.decode("#0c382b"));
+
+        JButton backBtn = new JButton("← Back");
+        backBtn.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        backBtn.addActionListener(e -> frame.showPage("userItemCat"));
+
+        JLabel title = new JLabel(category + " Products", SwingConstants.CENTER);
+        title.setFont(new Font("Segoe UI", Font.BOLD, 24));
+        title.setForeground(Color.WHITE);
+
+        topPanel.add(backBtn, BorderLayout.WEST);
+        topPanel.add(title, BorderLayout.CENTER);
+
+        add(topPanel, BorderLayout.NORTH);
+
+        String[] columns = {"Product Name", "Stock", "Price", "Buy"};
+        model = new DefaultTableModel(columns, 0);
+
+        table = new JTable(model);
+        table.setRowHeight(30);
+
+        table.getColumn("Buy").setCellRenderer(new ButtonRenderer());
+        table.getColumn("Buy").setCellEditor(new BuyButtonEditor(new JCheckBox(),table, frame, category));
+
+        JScrollPane scrollPane = new JScrollPane(table);
+        add(scrollPane, BorderLayout.CENTER);
+
+        loadProducts();
+    }
+
+    private void loadProducts() {
+        model.setRowCount(0);
 
         List<Product> list = ProductDAO.getProductsByCategory(category);
-        String[][] data = new String[list.size()][3];
 
-        for (int i = 0; i < list.size(); i++) {
-            data[i][0] = list.get(i).productName;
-            data[i][1] = String.valueOf(list.get(i).price);
-            data[i][2] = String.valueOf(list.get(i).quantity);
+        for (Product p : list) {
+            model.addRow(new Object[]{
+                    p.productName,
+                    p.quantity,
+                    p.price,
+                    "Buy"
+            });
         }
-
-        table = new JTable(data, col);
-        table.setRowHeight(30);
-        table.setFont(new Font("Segoe UI", Font.PLAIN, 16));
-        table.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 18));
-
-        scrollPane = new JScrollPane(table);
-        add(scrollPane, BorderLayout.CENTER);
     }
 }
