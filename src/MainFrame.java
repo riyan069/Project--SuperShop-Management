@@ -48,7 +48,7 @@ public class MainFrame extends JFrame {
 //        model.setColumnIdentifiers(new Object[]{"Product Name", "Price", "Category", "Product ID", "Buy"});
 //        JTable table = new JTable(model);
 
-        CartPage cartPage = new CartPage(this, "currentUser");
+        CartPage cartPage = new CartPage(this);
         mainPanel.add(cartPage, "cart");
 
 

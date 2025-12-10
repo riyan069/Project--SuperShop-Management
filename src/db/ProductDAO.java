@@ -29,14 +29,34 @@ public class ProductDAO {
         return list;
     }
 
-    public static int getProductId(String category) {
+    public static int getProductIdByName(String name) {
+        int id = -1;
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(
+                     "SELECT product_id FROM products WHERE product_name = ?"
+             )) {
+            ps.setString(1, name);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    id = rs.getInt("product_id");
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Error getProductIdByName: " + e.getMessage());
+            e.printStackTrace();
+        }
+        return id;
+    }
+
+
+    public static int getProductId(String product_name) {
 
         try {
             Connection connection = DBConnection.getConnection();
-            String query_productId = "SELECT (product_id) FROM products WHERE category=?";
+            String query_productId = "SELECT product_id FROM products WHERE product_name = ?";
             assert connection != null;
             PreparedStatement preparedStatement = connection.prepareStatement(query_productId);
-            preparedStatement.setString(1, category);
+            preparedStatement.setString(1, product_name);
 
             ResultSet resultSet = preparedStatement.executeQuery();
 

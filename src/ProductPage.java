@@ -59,7 +59,7 @@ public class ProductPage extends JPanel {
 
         for (Product p : list) {
             model.addRow(new Object[]{
-                    p.productName,
+                    p.product_name,
                     p.quantity,
                     p.price,
                     "Buy"

@@ -4,6 +4,7 @@ import javax.swing.*;
 import java.awt.*;
 
 public class UserLogin extends JPanel {
+    public static String CurrentUserName;  // BuyButton e addToCart te pass korar jonno static kora
     private Image bgImg;
     private JLabel user_label, pass_label, background, userIcon,passIcon,clrIcon,qt_label;
     private JTextField user_tf;
@@ -108,7 +109,7 @@ public class UserLogin extends JPanel {
             }
             else {
                 if (UserDAO.checkLogin(s1,s2)){
-
+                    CartPage.loadCart(s1);
                     frame.showPage("user");
                 }
                 else{

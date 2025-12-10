@@ -29,19 +29,16 @@ public class BuyButtonEditor extends DefaultCellEditor{
             String productName = table.getValueAt(row, 0).toString();
             int stock = Integer.parseInt(table.getValueAt(row, 1).toString());
             double price = Double.parseDouble(table.getValueAt(row, 2).toString());
-            
-            int productId = ProductDAO.getProductId(currentCat);
+
+            int productId = ProductDAO.getProductId(productName);
             String qtyStr = JOptionPane.showInputDialog(null, "Enter quantity:", "Buy " + productName, JOptionPane.PLAIN_MESSAGE);
 
             if (qtyStr == null || qtyStr.isEmpty()) return;
 
-            int qty = Integer.parseInt(qtyStr);
+            int quantity = Integer.parseInt(qtyStr);
 
-            Product p = new Product(productId, productName, "", price, qty);
-
-            UserLogin userLogin = new UserLogin(MainFrame frame);
-
-            CartDAO.addToCart(currentCat, p, qty);
+            Product p = new Product(productId, productName, currentCat, price, quantity);
+            CartDAO.addToCart(UserLogin.CurrentUserName, p, quantity);
 
             JOptionPane.showMessageDialog(null, "Added to cart!");
         });

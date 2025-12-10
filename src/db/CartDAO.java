@@ -6,28 +6,34 @@ import java.util.List;
 
 public class CartDAO {
 
-    public static boolean addToCart(String productName, Product product, int qty) {
-        try {
-            Connection connection = DBConnection.getConnection();
-            String query_cart = "INSERT INTO cart(user_id,user_name, product_id, product_name, price, quantity, total_price) VALUES (?,?,?,?,?,?,?)";
+    public static boolean addToCart(String CurrentUserName, Product product, int qty) {
+        try (Connection connection = DBConnection.getConnection()) {
+            if (connection == null) {
+                System.out.println("addToCart: DB connection is null");
+                return false;
+            }
 
-            assert connection != null;
-            PreparedStatement preparedStatement = connection.prepareStatement(query_cart);
-            preparedStatement.setInt(1,getUser_id(userName));
-            preparedStatement.setString(2, userName);
-            preparedStatement.setInt(3, product.productId);
-            preparedStatement.setString(4, product.productName);
-            preparedStatement.setDouble(5, product.price);
-            preparedStatement.setInt(6, qty);
-            preparedStatement.setDouble(7, qty * product.price);
+            String query_cart = "INSERT INTO cart(user_id, user_name, product_id, product_name, price, quantity, total_price) VALUES (?,?,?,?,?,?,?)";
+            try (PreparedStatement preparedStatement = connection.prepareStatement(query_cart)) {
+                preparedStatement.setInt(1, getUser_id(CurrentUserName));
+                preparedStatement.setString(2, CurrentUserName);
+                preparedStatement.setInt(3, product.product_id);
+                preparedStatement.setString(4, product.product_name);
+                preparedStatement.setDouble(5, product.price);
+                preparedStatement.setInt(6, qty);
+                preparedStatement.setDouble(7, qty * product.price);
 
-            return preparedStatement.executeUpdate() > 0;
-
+                int rows = preparedStatement.executeUpdate();
+                return rows > 0;
+            }
         } catch (Exception e) {
             System.out.println("Error addToCart: " + e.getMessage());
+            e.printStackTrace();
             return false;
         }
     }
+
+
 
     public static int getUser_id(String userName) {
         try {
@@ -41,7 +47,9 @@ public class CartDAO {
 
             ResultSet resultSet = preparedStatement.executeQuery();
 
+
             if (resultSet.next()) {
+                System.out.println(userName);
                 return resultSet.getInt("user_id");
             }
         } catch (Exception e) {
@@ -51,7 +59,7 @@ public class CartDAO {
     }
 
     public static List<CartItem> getUserCart(String userName) {
-
+        String user_name = userName;
         List<CartItem> list = new ArrayList<>();
 
         try {
@@ -73,12 +81,15 @@ public class CartDAO {
                 );
                 list.add(item);
             }
+            System.out.println(user_name);
+            return list;
 
         } catch (Exception e) {
             System.out.println("Error getUserCart: " + e.getMessage());
+            return list;
         }
 
-        return list;
+
     }
 
     public static boolean clearCart(String userName) {
