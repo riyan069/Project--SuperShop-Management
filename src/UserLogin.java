@@ -110,6 +110,7 @@ public class UserLogin extends JPanel {
             else {
                 if (UserDAO.checkLogin(s1,s2)){
                     CartPage.loadCart(s1);
+                    CurrentUserName = s1;
                     frame.showPage("user");
                 }
                 else{

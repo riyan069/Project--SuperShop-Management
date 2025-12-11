@@ -92,14 +92,13 @@ public class CartDAO {
 
     }
 
-    public static boolean clearCart(String userName) {
+    public static void clearCart(String userName) {
         try {
             Connection conn = DBConnection.getConnection();
             PreparedStatement preparedStatement = conn.prepareStatement("DELETE FROM cart WHERE user_name=?");
             preparedStatement.setString(1, userName);
-            return preparedStatement.executeUpdate() > 0;
+            preparedStatement.executeUpdate();
         } catch (Exception e) {
-            return false;
         }
     }
 }

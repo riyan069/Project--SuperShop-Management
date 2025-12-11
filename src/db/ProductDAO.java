@@ -7,6 +7,51 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ProductDAO {
+    public static boolean addProduct(String name, int quantity, double price, String category) {
+        String sql = "INSERT INTO products(product_name, quantity, price, category) VALUES (?,?,?,?)";
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, name);
+            ps.setInt(2, quantity);
+            ps.setDouble(3, price);
+            ps.setString(4, category);
+            return ps.executeUpdate() > 0;
+        } catch (Exception e) {
+            System.out.println("Error addProduct: " + e.getMessage());
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public static boolean updateProduct(int productId, String name, int quantity, double price) {
+        String sql = "UPDATE products SET product_name = ?, quantity = ?, price = ? WHERE product_id = ?";
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, name);
+            ps.setInt(2, quantity);
+            ps.setDouble(3, price);
+            ps.setInt(4, productId);
+            return ps.executeUpdate() > 0;
+        } catch (Exception e) {
+            System.out.println("Error updateProduct: " + e.getMessage());
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public static boolean deleteProduct(int productId) {
+        String sql = "DELETE FROM products WHERE product_id = ?";
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, productId);
+            return ps.executeUpdate() > 0;
+        } catch (Exception e) {
+            System.out.println("Error deleteProduct: " + e.getMessage());
+            e.printStackTrace();
+            return false;
+        }
+    }
+
     public static List<Product> getProductsByCategory(String category) {
         List<Product> list = new ArrayList<>();
 
@@ -67,5 +112,21 @@ public class ProductDAO {
             System.out.println("Exception in getProductId :user");
         }
         return -1;
+    }
+
+    public static void productUpdateAfterSell(String product_name, int quantity) {
+        try {
+            Connection connection = DBConnection.getConnection();
+            String query_updateProduct = "UPDATE products SET quantity = quantity - ? WHERE product_name = ?";
+            assert connection != null;
+            PreparedStatement preparedStatement = connection.prepareStatement(query_updateProduct);
+            preparedStatement.setInt(1, quantity);
+            preparedStatement.setString(2, product_name);
+
+            preparedStatement.executeUpdate();
+        } catch (Exception e) {
+            System.out.println("Error productUpdateAfterSell: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 }

@@ -10,7 +10,6 @@ public class CartPage extends JPanel {
 
     private MainFrame frame;
     private static DefaultTableModel model;
-    private static String userNameLogged = UserLogin.CurrentUserName;
     private static JLabel totalLabel;
 
     public CartPage(MainFrame frame) {
@@ -87,7 +86,7 @@ public class CartPage extends JPanel {
                 "Success",
                 JOptionPane.INFORMATION_MESSAGE);
 
-        CartDAO.clearCart(userNameLogged);
-        loadCart(userNameLogged);
+        CartDAO.clearCart(UserLogin.CurrentUserName);
+        loadCart(UserLogin.CurrentUserName);
     }
 }

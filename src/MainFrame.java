@@ -13,9 +13,24 @@ public class MainFrame extends JFrame {
     UserItemCategory userItemCategory;
     AdminPage adminPage;
     ChangePasswordPage changePasswordPage;
+    AdminProductPage adminProductPage;
+    AdminCategoryPage adminCat;
 
+    public ProductPage foodPage;
+    public ProductPage babyFoodPage;
+    public ProductPage groceryPage;
+    public ProductPage sportsPage;
+    public ProductPage beautyHealthPage;
+    public ProductPage stationaryPage;
+    public ProductPage toysPage;
 
-
+    AdminProductPage adminFood = new AdminProductPage(this, "Food");
+    AdminProductPage adminBabyFood = new AdminProductPage(this, "BabyFood");
+    AdminProductPage adminGrocery = new AdminProductPage(this, "Grocery");
+    AdminProductPage adminSports = new AdminProductPage(this, "Sports");
+    AdminProductPage adminBeauty = new AdminProductPage(this, "BeautyHealth");
+    AdminProductPage adminStationary = new AdminProductPage(this, "Stationary");
+    AdminProductPage adminToys = new AdminProductPage(this, "Toys");
 
     public MainFrame() {
         setTitle("Super Shop");
@@ -34,19 +49,24 @@ public class MainFrame extends JFrame {
         userItemCategory = new UserItemCategory(this);
         adminPage = new AdminPage(this);
         changePasswordPage = new ChangePasswordPage(this);
-
-        ProductPage foodPage = new ProductPage(this,"Food");
-        ProductPage babyFoodPage = new ProductPage(this,"BabyFood");
-        ProductPage groceryPage = new ProductPage(this,"Grocery");
-        ProductPage sportsPage = new ProductPage(this,"Sports");
-        ProductPage beautyHealthPage = new ProductPage(this,"BeautyHealth");
-        ProductPage stationaryPage = new ProductPage(this,"Stationary");
-        ProductPage toysPage = new ProductPage(this,"Toys");
+        AdminCategoryPage adminCat = new AdminCategoryPage(this);
 
 
-//        DefaultTableModel model = new DefaultTableModel();
-//        model.setColumnIdentifiers(new Object[]{"Product Name", "Price", "Category", "Product ID", "Buy"});
-//        JTable table = new JTable(model);
+        foodPage = new ProductPage(this,"Food");
+        babyFoodPage = new ProductPage(this,"BabyFood");
+        groceryPage = new ProductPage(this,"Grocery");
+        sportsPage = new ProductPage(this,"Sports");
+        beautyHealthPage = new ProductPage(this,"BeautyHealth");
+        stationaryPage = new ProductPage(this,"Stationary");
+        toysPage = new ProductPage(this,"Toys");
+
+        adminFood = new AdminProductPage(this, "Food");
+        adminBabyFood = new AdminProductPage(this, "BabyFood");
+        adminGrocery = new AdminProductPage(this, "Grocery");
+        adminSports = new AdminProductPage(this, "Sports");
+        adminBeauty = new AdminProductPage(this, "BeautyHealth");
+        adminStationary = new AdminProductPage(this, "Stationary");
+        adminToys = new AdminProductPage(this, "Toys");
 
         CartPage cartPage = new CartPage(this);
         mainPanel.add(cartPage, "cart");
@@ -67,6 +87,16 @@ public class MainFrame extends JFrame {
         mainPanel.add(beautyHealthPage,"beautyHealth");
         mainPanel.add(stationaryPage,"stationary");
         mainPanel.add(toysPage,"toys");
+
+        mainPanel.add(adminCat, "adminCategories");
+
+        mainPanel.add(adminFood, "admin_product_Food");
+        mainPanel.add(adminBabyFood, "admin_product_BabyFood");
+        mainPanel.add(adminGrocery, "admin_product_Grocery");
+        mainPanel.add(adminSports, "admin_product_Sports");
+        mainPanel.add(adminBeauty, "admin_product_BeautyHealth");
+        mainPanel.add(adminStationary, "admin_product_Stationary");
+        mainPanel.add(adminToys, "admin_product_Toys");
 
         add(mainPanel);
         setVisible(true);

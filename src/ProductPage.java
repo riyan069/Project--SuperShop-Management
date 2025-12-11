@@ -43,8 +43,8 @@ public class ProductPage extends JPanel {
         table = new JTable(model);
         table.setRowHeight(30);
 
-        table.getColumn("Buy").setCellRenderer(new ButtonRenderer());
-        table.getColumn("Buy").setCellEditor(new BuyButtonEditor(new JCheckBox(),table, frame, category));
+        table.getColumn("Buy").setCellRenderer(new ButtonRenderer("Buy"));
+        table.getColumn("Buy").setCellEditor(new BuyButtonEditor(new JCheckBox(), table, frame, this));
 
         JScrollPane scrollPane = new JScrollPane(table);
         add(scrollPane, BorderLayout.CENTER);
@@ -52,18 +52,13 @@ public class ProductPage extends JPanel {
         loadProducts();
     }
 
-    private void loadProducts() {
+    public void loadProducts() {
         model.setRowCount(0);
 
         List<Product> list = ProductDAO.getProductsByCategory(category);
 
         for (Product p : list) {
-            model.addRow(new Object[]{
-                    p.product_name,
-                    p.quantity,
-                    p.price,
-                    "Buy"
-            });
+            model.addRow(new Object[]{p.product_name, p.quantity, p.price, "Buy"});
         }
     }
 }

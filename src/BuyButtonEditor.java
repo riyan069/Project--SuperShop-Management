@@ -11,12 +11,14 @@ public class BuyButtonEditor extends DefaultCellEditor{
     private JTable table;
     private MainFrame frame;
     private String currentCat;
+    private  ProductPage productPage;
 
-    public BuyButtonEditor(JCheckBox checkBox, JTable table, MainFrame frame, String currentCat) {
+    public BuyButtonEditor(JCheckBox checkBox, JTable table, MainFrame frame, ProductPage productPage) {
         super(checkBox);
         this.frame = frame;
         this.table = table;
         this.currentCat = currentCat;
+        this.productPage = productPage;
 
         btn = new JButton("Buy");
 
@@ -39,7 +41,9 @@ public class BuyButtonEditor extends DefaultCellEditor{
 
             Product p = new Product(productId, productName, currentCat, price, quantity);
             CartDAO.addToCart(UserLogin.CurrentUserName, p, quantity);
-
+            ProductDAO.productUpdateAfterSell(productName,quantity);
+            CartPage.loadCart(UserLogin.CurrentUserName);
+            productPage.loadProducts();
             JOptionPane.showMessageDialog(null, "Added to cart!");
         });
     }

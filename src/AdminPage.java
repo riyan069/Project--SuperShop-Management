@@ -30,6 +30,7 @@ public class AdminPage extends JPanel {
         settings = createButton("Settings", 390);
         logout = createButton("Logout", 470);
 
+        ad_item.addActionListener(e -> frame.showPage("adminCategories"));
         settings.addActionListener(e -> frame.showPage("changePass"));
         logout.addActionListener(e -> frame.showPage("adminLogin"));
 
