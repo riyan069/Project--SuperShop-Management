@@ -1,6 +1,8 @@
 package db;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class UserDAO {
     public static boolean insertUser(String u_name, String u_pass) {
@@ -45,6 +47,21 @@ public class UserDAO {
                 return false;
             }
 
+        } catch (Exception e) {
+            System.out.println("Exception in checkLogin :user");
+            return false;
+        }
+    }
+    public static boolean updateLogin(String current_user,String old_pass, String new_pass) {
+        try {
+            Connection connection = DBConnection.getConnection();
+            String query_update = "UPDATE user_sign SET user_pass = ? WHERE user_name = ? AND user_pass = ?";
+            assert connection != null;
+            PreparedStatement preparedStatement = connection.prepareStatement(query_update);
+            preparedStatement.setString(1, new_pass);
+            preparedStatement.setString(2, current_user);
+            preparedStatement.setString(3, old_pass);
+            return preparedStatement.executeUpdate() > 0;
         } catch (Exception e) {
             System.out.println("Exception in checkLogin :user");
             return false;

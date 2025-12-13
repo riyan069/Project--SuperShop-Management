@@ -11,10 +11,12 @@ public class MainFrame extends JFrame {
     UserLogin userLogin;
     UserPage userPage;
     UserItemCategory userItemCategory;
+    ChangeUserPassword changeUserPassword;
     AdminPage adminPage;
     ChangePasswordPage changePasswordPage;
     AdminProductPage adminProductPage;
     AdminCategoryPage adminCat;
+
 
     public ProductPage foodPage;
     public ProductPage babyFoodPage;
@@ -49,8 +51,8 @@ public class MainFrame extends JFrame {
         userItemCategory = new UserItemCategory(this);
         adminPage = new AdminPage(this);
         changePasswordPage = new ChangePasswordPage(this);
-        AdminCategoryPage adminCat = new AdminCategoryPage(this);
-
+        adminCat = new AdminCategoryPage(this);
+        changeUserPassword = new ChangeUserPassword(this);
 
         foodPage = new ProductPage(this,"Food");
         babyFoodPage = new ProductPage(this,"BabyFood");
@@ -79,6 +81,7 @@ public class MainFrame extends JFrame {
         mainPanel.add(userItemCategory,"userItemCat");
         mainPanel.add(adminPage, "admin");
         mainPanel.add(changePasswordPage, "changePass");
+        mainPanel.add(changeUserPassword, "changeUserPass");
 
         mainPanel.add(foodPage,"food");
         mainPanel.add(babyFoodPage,"babyFood");

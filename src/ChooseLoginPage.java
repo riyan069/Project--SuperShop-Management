@@ -53,7 +53,6 @@ public class ChooseLoginPage extends JPanel {
         userBtn.setForeground(textColor);
         add(userBtn);
 
-
         adminBtn.addMouseListener(new MouseAdapter() {
             public void mouseEntered(MouseEvent e) {
                 adminBtn.setBackground(hoverBg);

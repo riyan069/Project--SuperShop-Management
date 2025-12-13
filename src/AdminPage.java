@@ -26,9 +26,8 @@ public class AdminPage extends JPanel {
 
         dashboard = createButton("Dashboard", 150);
         ad_item = createButton("Manage Items", 230);
-        mngmnt = createButton("Management", 310);
-        settings = createButton("Settings", 390);
-        logout = createButton("Logout", 470);
+        settings = createButton("Settings", 310);
+        logout = createButton("Logout", 390);
 
         ad_item.addActionListener(e -> frame.showPage("adminCategories"));
         settings.addActionListener(e -> frame.showPage("changePass"));
@@ -36,7 +35,6 @@ public class AdminPage extends JPanel {
 
         add(dashboard);
         add(ad_item);
-        add(mngmnt);
         add(settings);
         add(logout);
 

@@ -27,4 +27,19 @@ public class AdminDAO {
             return false;
         }
     }
+    public static boolean updateLogin(String old_pass, String new_pass) {
+        try {
+            Connection connection = DBConnection.getConnection();
+            String query_update = "UPDATE admin_sign SET admin_pass = ? WHERE admin_pass = ?";
+            assert connection != null;
+            PreparedStatement preparedStatement = connection.prepareStatement(query_update);
+            preparedStatement.setString(1, new_pass);
+            preparedStatement.setString(2, old_pass);
+
+            return preparedStatement.executeUpdate() > 0;
+        } catch (Exception e) {
+            System.out.println("Exception in checkLogin :admin");
+            return false;
+        }
+    }
 }

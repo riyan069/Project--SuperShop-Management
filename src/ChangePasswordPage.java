@@ -1,3 +1,6 @@
+import db.AdminDAO;
+import db.UserDAO;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
@@ -47,12 +50,21 @@ public class ChangePasswordPage extends JPanel {
             String newp = new String(new_pass.getPassword());
             String rep = new String(re_pass.getPassword());
 
-            if (!oldp.equals("123")) {
-                JOptionPane.showMessageDialog(null, "Old password is wrong!");
-            } else if (!newp.equals(rep)) {
-                JOptionPane.showMessageDialog(null, "New passwords do not match!");
+            if (oldp.isEmpty() || newp.isEmpty() || rep.isEmpty()) {
+                JOptionPane.showMessageDialog(null, "Something is error!");
             } else {
-                JOptionPane.showMessageDialog(null, "Password changed successfully!");
+                if(AdminDAO.checkLogin("admin",oldp)){
+                    if (newp.equals(rep)) {
+                        if(AdminDAO.updateLogin(oldp, newp))
+                        {
+                            JOptionPane.showMessageDialog(null, "Admin password changed successfully");
+                        }
+                        else{
+                            JOptionPane.showMessageDialog(null, "Admin password did not changed");
+                        }
+                    }
+                }
+
             }
 
             old_pass.setText("");

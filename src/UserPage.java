@@ -6,7 +6,7 @@ import java.awt.event.MouseEvent;
 
 public class UserPage extends JPanel {
 
-    private JButton user_item, cart, helpline, offers, logout;
+    private JButton user_item, cart, helpline, u_setting, logout;
     private Cursor crsr;
     private Font fnt;
 
@@ -26,7 +26,7 @@ public class UserPage extends JPanel {
 
         cart = createButton("Your Cart", 150);
         user_item = createButton("Item Categories", 230);
-        offers = createButton("Your Offers", 310);
+        u_setting = createButton("Settings", 310);
         helpline = createButton("Helpline", 390);
         logout = createButton("Logout", 470);
 
@@ -37,11 +37,12 @@ public class UserPage extends JPanel {
 
         add(cart);
         add(user_item);
-        add(offers);
+        add(u_setting);
         add(helpline);
         add(logout);
 
         user_item.addActionListener(ae -> frame.showPage("userItemCat"));
+        u_setting.addActionListener(ae -> frame.showPage("changeUserPass"));
         logout.addActionListener( ae -> frame.showPage("userLogin"));
 
         add(new BackButton(frame, "userLogin"));

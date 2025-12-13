@@ -13,7 +13,6 @@ public class UserLogin extends JPanel {
     private Font fnt, qt_font, btn_fnt;
     private Cursor crsr;
     private Container c;
-    public String userNameLoggoed;
 
     public UserLogin(MainFrame frame) {
 
