@@ -6,7 +6,7 @@ public class AdminDeleteButton extends DefaultCellEditor {
     private JButton btn;
     private AdminProductPage parent;
 
-    public AdminDeleteButton(JCheckBox checkBox, AdminProductPage parent) {
+    public AdminDeleteButton(JCheckBox checkBox, AdminProductPage parent, MainFrame frame, String category ) {
         super(checkBox);
         this.parent = parent;
         btn = new JButton("Delete");

@@ -4,7 +4,7 @@ import java.awt.event.*;
 
 public class ChooseLoginPage extends JPanel {
 
-    private JLabel background, titleLabel,qt_label;
+    private JLabel background, titleLabel,qt_label,backLogo;
     private JButton adminBtn, userBtn;
     private Font fnt, qt_font, btn_fnt;
     private Cursor crsr;
@@ -25,7 +25,7 @@ public class ChooseLoginPage extends JPanel {
         titleLabel = new JLabel("Choose Login Type");
         titleLabel.setFont(fnt);
         titleLabel.setForeground(new Color(255, 255, 255));
-        titleLabel.setBounds(480, 150, 400, 50);
+        titleLabel.setBounds(480, 200, 400, 50);
         add(titleLabel);
 
         crsr = new Cursor(Cursor.HAND_CURSOR);
@@ -36,8 +36,14 @@ public class ChooseLoginPage extends JPanel {
 
         btn_fnt = new Font("Segoe UI", Font.BOLD, 15);
 
+        ImageIcon back_icon = new ImageIcon("images/logo_image.png");
+        Image back_img = back_icon.getImage().getScaledInstance(120, 120, Image.SCALE_SMOOTH);
+        backLogo = new JLabel(new ImageIcon(back_img));
+        backLogo.setBounds(527, 67, 120, 120);
+        add(backLogo);
+
         adminBtn = new JButton("Admin Login");
-        adminBtn.setBounds(490, 220, 200, 40);
+        adminBtn.setBounds(490, 270, 200, 40);
         adminBtn.setFont(btn_fnt);
         adminBtn.setCursor(crsr);
         adminBtn.setBackground(normalBg);
@@ -46,7 +52,7 @@ public class ChooseLoginPage extends JPanel {
 
 
         userBtn = new JButton("User Login");
-        userBtn.setBounds(490, 300, 200, 40);
+        userBtn.setBounds(490, 350, 200, 40);
         userBtn.setFont(btn_fnt);
         userBtn.setCursor(crsr);
         userBtn.setBackground(normalBg);

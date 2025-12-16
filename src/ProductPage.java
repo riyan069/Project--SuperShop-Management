@@ -15,6 +15,7 @@ public class ProductPage extends JPanel {
 
     public ProductPage(MainFrame frame, String category) {
 
+
         this.frame = frame;
         this.category = category;
 
@@ -42,7 +43,6 @@ public class ProductPage extends JPanel {
 
         table = new JTable(model);
         table.setRowHeight(30);
-
         table.getColumn("Buy").setCellRenderer(new ButtonRenderer("Buy"));
         table.getColumn("Buy").setCellEditor(new BuyButtonEditor(new JCheckBox(), table, frame, this));
 
@@ -61,4 +61,10 @@ public class ProductPage extends JPanel {
             model.addRow(new Object[]{p.product_name, p.quantity, p.price, "Buy"});
         }
     }
+    public void refreshData() {
+        loadProducts();
+    }
+
+
+
 }

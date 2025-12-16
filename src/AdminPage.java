@@ -29,6 +29,7 @@ public class AdminPage extends JPanel {
         settings = createButton("Settings", 310);
         logout = createButton("Logout", 390);
 
+        dashboard.addActionListener(e -> frame.showPage("adminDashboard"));
         ad_item.addActionListener(e -> frame.showPage("adminCategories"));
         settings.addActionListener(e -> frame.showPage("changePass"));
         logout.addActionListener(e -> frame.showPage("adminLogin"));
@@ -38,7 +39,6 @@ public class AdminPage extends JPanel {
         add(settings);
         add(logout);
 
-        add(new BackButton(frame, "adminLogin"));
     }
 
     private JButton createButton(String text, int y) {

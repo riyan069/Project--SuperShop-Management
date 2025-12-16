@@ -6,7 +6,7 @@ import java.awt.event.*;
 
 public class AdminLogin extends JPanel {
     private Image bgImg;
-    private JLabel user_label, pass_label, background, userIcon,passIcon,clrIcon,qt_label;
+    private JLabel user_label, pass_label, background, userIcon,passIcon,clrIcon,qt_label, backLogo;
     private JTextField user_tf;
     private JPasswordField pass_tf;
     private JButton sbmt, clr, sign;
@@ -26,6 +26,12 @@ public class AdminLogin extends JPanel {
 
         fnt = new Font("MV Boli", Font.PLAIN, 20);
 
+        ImageIcon back_icon = new ImageIcon("images/logo_image.png");
+        Image back_img = back_icon.getImage().getScaledInstance(120, 120, Image.SCALE_SMOOTH);
+        backLogo = new JLabel(new ImageIcon(back_img));
+        backLogo.setBounds(540, 100, 120, 120);
+        add(backLogo);
+
 //        user_label = new JLabel("user");
 //        user_label.setBounds(450, 150, 100, 100);
 //        user_label.setFont(fnt);
@@ -35,12 +41,12 @@ public class AdminLogin extends JPanel {
         ImageIcon uicon = new ImageIcon("images/user_icon.png");
         Image u_img = uicon.getImage().getScaledInstance(40, 40, Image.SCALE_SMOOTH);
         userIcon = new JLabel(new ImageIcon(u_img));
-        userIcon.setBounds(450, 180, 40, 40);
+        userIcon.setBounds(450, 240, 40, 40);
         add(userIcon);
 
         user_tf = new JTextField();
         user_tf.setFont(fnt);
-        user_tf.setBounds(500, 188, 200, 30);
+        user_tf.setBounds(500, 248, 200, 30);
         add(user_tf);
 
 //        pass_label = new JLabel("pass");
@@ -52,12 +58,12 @@ public class AdminLogin extends JPanel {
         ImageIcon picon = new ImageIcon("images/pass_icon2.png");
         Image p_img = picon.getImage().getScaledInstance(45, 45, Image.SCALE_SMOOTH);
         passIcon = new JLabel(new ImageIcon(p_img));
-        passIcon.setBounds(450, 235, 45, 45);
+        passIcon.setBounds(450, 295, 45, 45);
         add(passIcon);
 
         pass_tf = new JPasswordField();
         pass_tf.setFont(fnt);
-        pass_tf.setBounds(500, 238, 200, 30);
+        pass_tf.setBounds(500, 298, 200, 30);
         pass_tf.setEchoChar('*');
         add(pass_tf);
 
@@ -72,7 +78,7 @@ public class AdminLogin extends JPanel {
         Image clr_img = cIcon.getImage().getScaledInstance(45, 45, Image.SCALE_SMOOTH);
 
         clr = new JButton(new ImageIcon(clr_img));
-        clr.setBounds(710, 230, 40, 40);
+        clr.setBounds(710, 290, 40, 40);
         clr.setCursor(crsr);
         clr.setBorderPainted(false);
         clr.setContentAreaFilled(false);
@@ -86,7 +92,7 @@ public class AdminLogin extends JPanel {
         btn_fnt = new Font("Segoe UI", Font.BOLD, 14);
 
         sbmt = new JButton("Login");
-        sbmt.setBounds(550, 300, 100, 30);
+        sbmt.setBounds(550, 360, 100, 30);
         sbmt.setFont(btn_fnt);
         sbmt.setCursor(crsr);
         add(sbmt);

@@ -4,6 +4,7 @@ import java.awt.*;
 import java.util.List;
 import db.Product;
 import db.ProductDAO;
+import db.UserDAO;
 
 public class AdminProductPage extends JPanel {
 
@@ -50,10 +51,10 @@ public class AdminProductPage extends JPanel {
         table.getColumnModel().getColumn(0).setWidth(0);
 
         table.getColumn("Edit").setCellRenderer(new ButtonRenderer("Edit"));
-        table.getColumn("Edit").setCellEditor(new AdminEditButton(new JCheckBox(), this));
+        table.getColumn("Edit").setCellEditor(new AdminEditButton(new JCheckBox(), this, frame, category));
 
         table.getColumn("Delete").setCellRenderer(new ButtonRenderer("Delete"));
-        table.getColumn("Delete").setCellEditor(new AdminDeleteButton(new JCheckBox(), this));
+        table.getColumn("Delete").setCellEditor(new AdminDeleteButton(new JCheckBox(), this, frame, category));
 
         add(new JScrollPane(table), BorderLayout.CENTER);
 
@@ -63,6 +64,7 @@ public class AdminProductPage extends JPanel {
         addBtn.addActionListener(e -> openAddDialog());
         bottom.add(addBtn);
         add(bottom, BorderLayout.SOUTH);
+
 
         loadProducts();
     }
@@ -111,5 +113,6 @@ public class AdminProductPage extends JPanel {
                 JOptionPane.showMessageDialog(this, "Invalid stock/price.");
             }
         }
+
     }
 }

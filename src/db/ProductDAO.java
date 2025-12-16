@@ -114,19 +114,21 @@ public class ProductDAO {
         return -1;
     }
 
-    public static void productUpdateAfterSell(String product_name, int quantity) {
+    public static boolean productUpdateAfterSell(String product_name, int quantity) {
         try {
             Connection connection = DBConnection.getConnection();
-            String query_updateProduct = "UPDATE products SET quantity = quantity - ? WHERE product_name = ?";
+            String query_updateProduct = "UPDATE products SET quantity = quantity - ? WHERE product_name = ? AND quantity >= ?";
             assert connection != null;
             PreparedStatement preparedStatement = connection.prepareStatement(query_updateProduct);
             preparedStatement.setInt(1, quantity);
             preparedStatement.setString(2, product_name);
 
             preparedStatement.executeUpdate();
+            return true;
         } catch (Exception e) {
-            System.out.println("Error productUpdateAfterSell: " + e.getMessage());
-            e.printStackTrace();
+//            System.out.println("Error productUpdateAfterSell: " + e.getMessage());
+//            e.printStackTrace();
+            return false;
         }
     }
 }

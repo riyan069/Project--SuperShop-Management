@@ -16,6 +16,7 @@ public class MainFrame extends JFrame {
     ChangePasswordPage changePasswordPage;
     AdminProductPage adminProductPage;
     AdminCategoryPage adminCat;
+    AdminDashboard adminDashboard;
 
 
     public ProductPage foodPage;
@@ -35,11 +36,15 @@ public class MainFrame extends JFrame {
     AdminProductPage adminToys = new AdminProductPage(this, "Toys");
 
     public MainFrame() {
-        setTitle("Super Shop");
+        setTitle("Proyojon - Super Shop");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(800, 600);
         setResizable(false);
         setLocation(300, 150);
+
+        Image icon = Toolkit.getDefaultToolkit().getImage("images/shop_logo.png");
+        setIconImage(icon);
+
 
         card = new CardLayout();
         mainPanel = new JPanel(card);
@@ -53,6 +58,7 @@ public class MainFrame extends JFrame {
         changePasswordPage = new ChangePasswordPage(this);
         adminCat = new AdminCategoryPage(this);
         changeUserPassword = new ChangeUserPassword(this);
+        adminDashboard = new AdminDashboard(this);
 
         foodPage = new ProductPage(this,"Food");
         babyFoodPage = new ProductPage(this,"BabyFood");
@@ -80,6 +86,7 @@ public class MainFrame extends JFrame {
         mainPanel.add(userPage, "user");
         mainPanel.add(userItemCategory,"userItemCat");
         mainPanel.add(adminPage, "admin");
+        mainPanel.add(adminDashboard, "adminDashboard");
         mainPanel.add(changePasswordPage, "changePass");
         mainPanel.add(changeUserPassword, "changeUserPass");
 
@@ -101,6 +108,7 @@ public class MainFrame extends JFrame {
         mainPanel.add(adminStationary, "admin_product_Stationary");
         mainPanel.add(adminToys, "admin_product_Toys");
 
+
         add(mainPanel);
         setVisible(true);
 
@@ -110,6 +118,7 @@ public class MainFrame extends JFrame {
     public void showPage(String name) {
         card.show(mainPanel, name);
     }
+
 
     public static void main(String[] args) {
         new MainFrame();

@@ -7,14 +7,14 @@ public class AdminEditButton extends DefaultCellEditor {
     private JButton btn;
     private AdminProductPage parent;
 
-    public AdminEditButton(JCheckBox checkBox, AdminProductPage parent) {
+    public AdminEditButton(JCheckBox checkBox, AdminProductPage parent, MainFrame frame, String category) {
         super(checkBox);
         this.parent = parent;
         btn = new JButton("Edit");
-        btn.addActionListener(e -> openEditDialog());
+        btn.addActionListener(e -> openEditDialog(frame, category));
     }
 
-    private void openEditDialog() {
+    private void openEditDialog( MainFrame frame, String category) {
         int row = parent.table.getSelectedRow();
         if (row < 0) return;
 
@@ -43,6 +43,7 @@ public class AdminEditButton extends DefaultCellEditor {
                 boolean ok = db.ProductDAO.updateProduct(productId, newName, newQty, newPrice);
                 if (ok) {
                     JOptionPane.showMessageDialog(parent, "Product updated.");
+//                    ProductPage productPage = new ProductPage(frame,category);
                     parent.loadProducts();
                 } else {
                     JOptionPane.showMessageDialog(parent, "Failed to update product.");

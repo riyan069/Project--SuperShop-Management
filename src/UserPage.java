@@ -10,6 +10,7 @@ public class UserPage extends JPanel {
     private Cursor crsr;
     private Font fnt;
 
+
     public UserPage(MainFrame frame) {
 
         setLayout(null);

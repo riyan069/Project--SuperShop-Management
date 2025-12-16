@@ -80,7 +80,7 @@ public class ChangeUserPassword extends JPanel {
         add(re_pass);
         add(save);
 
-        add(new BackButton(frame, "admin"));
+        add(new BackButton(frame, "user"));
     }
 
     private JLabel createLabel(String srt, String text, int x, int y) {
