@@ -116,7 +116,7 @@ MainFrame.java
 Screenshots of the application can be added here to showcase:
 
 Login page
-![Login Page](images/screenshots/login-ss.png)
+![Login Page](images/screenshots/login_ss.png)
 
 Control page
 ![Control_Page](images/screenshots/control_ss.png)
