@@ -117,15 +117,22 @@ Screenshots of the application can be added here to showcase:
 
 Login page
 ![Login Page](images/screenshots/login-ss.png)
+
+Control page
 ![Control_Page](images/screenshots/control_ss.png)
+
 Admin dashboard
 ![Dashboard](images/screenshots/dashboard_ss.png)
+
 Category management
 ![Category Page](images/screenshots/category_ss.png)
+
 Product management
 ![Product Page](images/screenshots/customer_buy.png)
+
 Shopping cart
 ![Cart Page](images/screenshots/cart_ss.png)
+
 🎯 What I Learned
 
 Building Proyojon SuperShop gave me practical experience beyond what I could learn from OOP theory alone.
