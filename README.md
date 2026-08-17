@@ -196,6 +196,7 @@ Explore how the same idea could be implemented as a web application
 👨‍💻 Developer
 
 G.M. Shahariyar Riyan
+
 Computer Science & Engineering Student
 Interested in Software Development, Full-Stack Development, Backend Engineering, and Problem Solving.
 
