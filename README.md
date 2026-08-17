@@ -110,16 +110,22 @@ Configure the database connection inside the project's database configuration.
 Make sure the MySQL Connector/J dependency is available.
 Run the main application class:
 MainFrame.java
+
 📸 Screenshots
 
 Screenshots of the application can be added here to showcase:
 
 Login page
+![Login Page](images/screenshots/login-ss.png)
+![Control_Page](images/screenshots/control_ss.png)
 Admin dashboard
-Product management
+![Dashboard](images/screenshots/dashboard_ss.png)
 Category management
-User interface
+![Category Page](images/screenshots/category_ss.png)
+Product management
+![Product Page](images/screenshots/customer_buy.png)
 Shopping cart
+![Cart Page](images/screenshots/cart_ss.png)
 🎯 What I Learned
 
 Building Proyojon SuperShop gave me practical experience beyond what I could learn from OOP theory alone.
