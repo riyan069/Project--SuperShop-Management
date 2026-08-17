@@ -46,7 +46,6 @@ public class UserPage extends JPanel {
         u_setting.addActionListener(ae -> frame.showPage("changeUserPass"));
         logout.addActionListener( ae -> frame.showPage("userLogin"));
 
-        add(new BackButton(frame, "userLogin"));
     }
 
     private JButton createButton(String text, int y) {

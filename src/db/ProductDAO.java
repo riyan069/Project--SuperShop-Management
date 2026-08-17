@@ -115,20 +115,20 @@ public class ProductDAO {
     }
 
     public static boolean productUpdateAfterSell(String product_name, int quantity) {
-        try {
-            Connection connection = DBConnection.getConnection();
-            String query_updateProduct = "UPDATE products SET quantity = quantity - ? WHERE product_name = ? AND quantity >= ?";
-            assert connection != null;
-            PreparedStatement preparedStatement = connection.prepareStatement(query_updateProduct);
+        String query_updateProduct = "UPDATE products SET quantity = quantity - ? WHERE product_name = ? AND quantity >= ?";
+        try (Connection connection = DBConnection.getConnection();
+             PreparedStatement preparedStatement = connection.prepareStatement(query_updateProduct)) {
+
             preparedStatement.setInt(1, quantity);
             preparedStatement.setString(2, product_name);
+            preparedStatement.setInt(3, quantity);
 
-            preparedStatement.executeUpdate();
-            return true;
+            int rows = preparedStatement.executeUpdate();
+            return rows > 0;
         } catch (Exception e) {
-//            System.out.println("Error productUpdateAfterSell: " + e.getMessage());
-//            e.printStackTrace();
+            e.printStackTrace();
             return false;
         }
     }
+
 }

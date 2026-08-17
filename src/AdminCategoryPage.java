@@ -29,7 +29,6 @@ public class AdminCategoryPage extends JPanel {
             });
             add(btn);
         }
-
         add(new BackButton(frame, "admin"));
     }
 }

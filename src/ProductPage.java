@@ -15,7 +15,6 @@ public class ProductPage extends JPanel {
 
     public ProductPage(MainFrame frame, String category) {
 
-
         this.frame = frame;
         this.category = category;
 

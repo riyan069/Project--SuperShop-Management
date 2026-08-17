@@ -40,16 +40,16 @@ public class BuyButtonEditor extends DefaultCellEditor{
             int quantity = Integer.parseInt(qtyStr);
 
             Product p = new Product(productId, productName, currentCat, price, quantity);
-            ProductDAO.productUpdateAfterSell(productName,quantity);
-            if ( ProductDAO.productUpdateAfterSell(productName,quantity)){
+            boolean updated = ProductDAO.productUpdateAfterSell(productName, quantity);
+            if (updated) {
                 CartDAO.addToCart(UserLogin.CurrentUserName, p, quantity);
                 CartPage.loadCart(UserLogin.CurrentUserName);
                 productPage.loadProducts();
                 JOptionPane.showMessageDialog(null, "Added to cart!");
-            }
-            else {
+            } else {
                 JOptionPane.showMessageDialog(null, "Stock Out!");
             }
+
 
 
         });
