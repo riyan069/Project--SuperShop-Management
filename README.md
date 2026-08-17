@@ -64,34 +64,64 @@ The project helped me understand how these concepts can work together when devel
 🗂️ Project Structure
 SuperShop-Management/
 │
+
 ├── images/
+
 │
+
 ├── src/
+
 │   ├── db/
+
 │   │
+
 │   ├── AdminCategoryPage.java
+
 │   ├── AdminDashboard.java
+
 │   ├── AdminDeleteButton.java
+
 │   ├── AdminEditButton.java
+
 │   ├── AdminLogin.java
+
 │   ├── AdminPage.java
+
 │   ├── AdminProductPage.java
+
 │   │
+
 │   ├── BackButton.java
+
 │   ├── ButtonRenderer.java
+
 │   ├── BuyButtonEditor.java
+
 │   ├── CartPage.java
+
 │   ├── ChangePasswordPage.java
+
 │   ├── ChangeUserPassword.java
+
 │   ├── ChooseLoginPage.java
+
 │   ├── MainFrame.java
+
 │   ├── ProductPage.java
+
 │   ├── UserItemCategory.java
+
 │   ├── UserLogin.java
+
+
 │   └── UserPage.java
+
 │
+
 ├── .gitignore
+
 └── README.md
+
 🚀 Getting Started
 Prerequisites
 
