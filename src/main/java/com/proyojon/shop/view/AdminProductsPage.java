@@ -68,7 +68,7 @@ public class AdminProductsPage extends JPanel {
         table.getColumnModel().getColumn(1).setCellRenderer(new Tables.PillCol(n -> rows.stream().filter(p -> p.categoryName().equals(n)).findFirst()
                 .map(p -> ProductArt.tint(p.categoryIcon())).orElse(Theme.ACCENT)));
         table.getColumnModel().getColumn(4).setCellRenderer(new Tables.PillCol(s -> {
-            int n = Integer.parseInt(s.replaceAll("\\D", "0"));
+            int n = Integer.parseInt(s.replaceAll("[^0-9]", ""));
             return n == 0 ? Theme.DANGER : n <= Repo.LOW_STOCK ? Theme.WARN : Theme.ACCENT;
         }));
         table.addMouseListener(new MouseAdapter() {
