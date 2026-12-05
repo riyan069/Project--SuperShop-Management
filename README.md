@@ -77,3 +77,8 @@ src/main/java/com/proyojon/shop
 
 This project started as a Java OOP learning exercise (plain-Swing screens + MySQL, plain-text passwords).
 v2 is a ground-up rebuild focused on UX, architecture and security - see the git history for the journey.
+
+## 👨‍💻 Developer
+
+**G.M. Shahariyar Riyan** - Computer Science & Engineering student.
+Interested in software development, full-stack and backend engineering, and problem solving.
