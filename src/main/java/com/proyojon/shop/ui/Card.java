@@ -7,7 +7,7 @@ import java.awt.geom.RoundRectangle2D;
 /** Rounded surface with a soft shadow; optional hover glow. */
 public class Card extends JPanel {
     private static final int SH = 8;
-    private double lift;
+    protected double lift;
     private Timer anim;
     private final int arc;
 

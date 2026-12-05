@@ -1,8 +1,10 @@
 package com.proyojon.shop;
 
+import javax.swing.*;
+
 public class Main {
     public static void main(String[] args) {
-        com.proyojon.shop.data.Db.init();
-        System.out.println(com.proyojon.shop.data.Repo.Stats.kpis());
+        System.setProperty("flatlaf.useWindowDecorations", "false");
+        SwingUtilities.invokeLater(App::start);
     }
 }

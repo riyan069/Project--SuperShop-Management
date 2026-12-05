@@ -10,6 +10,10 @@ public class ResponsiveGrid extends JPanel implements Scrollable {
     public ResponsiveGrid(int minItemWidth, int itemHeight, int gap) {
         this.minW = minItemWidth; this.itemH = itemHeight; this.gap = gap;
         setOpaque(false);
+        addComponentListener(new java.awt.event.ComponentAdapter() {
+            int lastW;
+            @Override public void componentResized(java.awt.event.ComponentEvent e) { if (getWidth() != lastW) { lastW = getWidth(); revalidate(); } }
+        });
         setLayout(new LayoutManager() {
             public void addLayoutComponent(String n, Component c) {}
             public void removeLayoutComponent(Component c) {}

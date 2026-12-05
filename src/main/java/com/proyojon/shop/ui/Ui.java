@@ -39,6 +39,11 @@ public final class Ui {
     private static final NumberFormat MONEY = NumberFormat.getCurrencyInstance(Locale.US);
     public static String money(double v) { return MONEY.format(v); }
 
+    public static String orderNo(int id) { return "#" + (1000 + id); }
+
+    private static final java.time.format.DateTimeFormatter DT = java.time.format.DateTimeFormatter.ofPattern("MMM d, yyyy  HH:mm", Locale.ENGLISH);
+    public static String date(java.time.LocalDateTime t) { return t == null ? "" : DT.format(t); }
+
     public static String compact(double v) {
         if (v >= 1000) return String.format("$%.1fk", v / 1000);
         return "$" + (int) v;
