@@ -88,12 +88,25 @@ public class Shell extends JPanel {
 
         JPanel brand = Ui.transparent(new FlowLayout(FlowLayout.LEFT, 10, 0));
         var logo = ProductArt.load("/images/logo_image.png");
-        if (logo != null) brand.add(new JLabel(new ImageIcon(logo.getScaledInstance(40, 40, Image.SCALE_SMOOTH))));
+        if (logo != null) {
+            JLabel tile = new JLabel(new ImageIcon(logo.getScaledInstance(30, 30, Image.SCALE_SMOOTH))) {
+                @Override protected void paintComponent(Graphics g) {
+                    Graphics2D g2 = Ui.aa(g);
+                    g2.setPaint(new GradientPaint(0, 0, new Color(0x059669), getWidth(), getHeight(), new Color(0x1D4ED8)));
+                    g2.fillRoundRect(0, 0, getWidth(), getHeight(), 14, 14);
+                    g2.dispose();
+                    super.paintComponent(g);
+                }
+            };
+            tile.setBorder(BorderFactory.createEmptyBorder(6, 6, 6, 6));
+            brand.add(tile);
+        }
         JPanel names = Ui.transparent(new GridLayout(2, 1));
         names.add(Ui.label("Proyojon", Theme.font(Font.BOLD, 17f), Theme.text));
         names.add(Ui.label(user.isAdmin() ? "Admin Console" : "SuperShop", Theme.small(), Theme.muted));
         brand.add(names);
         brand.setAlignmentX(LEFT_ALIGNMENT);
+        brand.setMaximumSize(new Dimension(Integer.MAX_VALUE, 52));
         side.add(brand);
         side.add(Box.createVerticalStrut(30));
         JLabel menu = Ui.label("MENU", Theme.font(Font.BOLD, 11f), Theme.muted);

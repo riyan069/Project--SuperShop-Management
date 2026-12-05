@@ -31,7 +31,7 @@ public final class App {
         root = new FadePane();
         frame.setContentPane(root);
         frame.setSize(1320, 820);
-        frame.setMinimumSize(new Dimension(1060, 700));
+        frame.setMinimumSize(new Dimension(1180, 720));
         frame.setLocationRelativeTo(null);
         showLogin();
         frame.setVisible(true);

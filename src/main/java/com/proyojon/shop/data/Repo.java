@@ -34,6 +34,10 @@ public final class Repo {
 
         /** @return null on success, otherwise a human readable error. */
         public static String register(String username, String password, String fullName, String email) {
+            try (Connection c = Db.get(); PreparedStatement chk = c.prepareStatement("SELECT 1 FROM users WHERE LOWER(username)=LOWER(?)")) {
+                chk.setString(1, username.trim());
+                if (chk.executeQuery().next()) return "That username is already taken.";
+            } catch (SQLException e) { throw wrap(e); }
             try (Connection c = Db.get(); PreparedStatement p = c.prepareStatement(
                     "INSERT INTO users(username,pass_hash,role,full_name,email) VALUES (?,?,'CUSTOMER',?,?)")) {
                 p.setString(1, username.trim()); p.setString(2, Security.hash(password));
@@ -73,7 +77,7 @@ public final class Repo {
     // =========================================================== catalog
     public static final class Catalog {
         private static final String SELECT = """
-            SELECT p.*, c.name cname, c.icon cicon FROM products p JOIN categories c ON c.id=p.category_id """;
+            SELECT p.*, c.name cname, c.icon cicon FROM products p JOIN categories c ON c.id=p.category_id""" + " ";
 
         private static Product product(ResultSet r) throws SQLException {
             return new Product(r.getInt("id"), r.getString("name"), r.getInt("category_id"), r.getString("cname"),
@@ -198,7 +202,7 @@ public final class Repo {
         private static final String LIST = """
             SELECT o.*, COALESCE(NULLIF(u.full_name,''),u.username) cust,
                    (SELECT COALESCE(SUM(qty),0) FROM order_items i WHERE i.order_id=o.id) n
-            FROM orders o JOIN users u ON u.id=o.user_id """;
+            FROM orders o JOIN users u ON u.id=o.user_id""" + " ";
 
         /** @param userId 0 for every customer */
         public static List<OrderRow> list(int userId) {
@@ -306,7 +310,7 @@ public final class Repo {
         public static List<NamedValue> topProducts(int n) {
             return named("""
                 SELECT i.name, SUM(i.qty) v FROM order_items i JOIN orders o ON o.id=i.order_id
-                WHERE o.status<>'CANCELLED' GROUP BY i.name ORDER BY v DESC LIMIT """ + n);
+                WHERE o.status<>'CANCELLED' GROUP BY i.name ORDER BY v DESC LIMIT """.stripTrailing() + " " + n);
         }
 
         public static List<Product> lowStock(int n) {

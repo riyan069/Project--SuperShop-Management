@@ -118,7 +118,7 @@ public class AdminDashboardPage extends JPanel {
             r.add(new Avatar(o.customer(), 30), BorderLayout.WEST);
             JPanel n = Ui.transparent(new GridLayout(2, 1));
             n.add(Ui.label(o.customer(), Theme.font(Font.BOLD, 12.5f), Theme.text));
-            n.add(Ui.label(Ui.orderNo(o.id()) + "  -  " + Ui.date(o.createdAt()).substring(0, 6), Theme.small(), Theme.muted));
+            n.add(Ui.label(Ui.orderNo(o.id()) + "  -  " + Ui.date(o.createdAt()).split(",")[0], Theme.small(), Theme.muted));
             r.add(n, BorderLayout.CENTER);
             r.add(Ui.label(Ui.money(o.total()), Theme.font(Font.BOLD, 12.5f), Theme.text), BorderLayout.EAST);
             r.setAlignmentX(LEFT_ALIGNMENT);

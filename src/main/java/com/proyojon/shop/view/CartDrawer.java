@@ -35,6 +35,7 @@ public final class CartDrawer extends JPanel {
         d.setBounds(lp.getWidth(), 0, WIDTH, lp.getHeight());
         lp.add(d, Integer.valueOf(JLayeredPane.PALETTE_LAYER + 1));
         d.render();
+        d.validate();
         Anim.run(340, p -> { d.setLocation((int) (lp.getWidth() - WIDTH * p), 0); d.scrim.repaint(); });
         d.alpha = 0; Anim.run(340, p -> { d.alpha = p; d.scrim.repaint(); });
     }
@@ -112,7 +113,8 @@ public final class CartDrawer extends JPanel {
         for (CartLine l : lines) { list.add(row(l)); list.add(Box.createVerticalStrut(8)); }
         host.add(VPanel.scroll(list), BorderLayout.CENTER);
 
-        JPanel foot = Ui.transparent(new GridLayout(0, 1, 0, 6));
+        JPanel foot = Ui.transparent(null);
+        foot.setLayout(new BoxLayout(foot, BoxLayout.Y_AXIS));
         foot.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, Theme.border),
                 BorderFactory.createEmptyBorder(14, 24, 20, 24)));
 
@@ -127,23 +129,23 @@ public final class CartDrawer extends JPanel {
         });
         JPanel cp = Ui.transparent(new BorderLayout(8, 0));
         cp.add(code, BorderLayout.CENTER); cp.add(apply, BorderLayout.EAST);
-        foot.add(cp);
+        fadd(foot, cp);
 
         JComboBox<String> pay = new JComboBox<>(new String[]{"Card", "Cash on Delivery", "Mobile Wallet"});
         pay.setSelectedItem(payment);
         pay.addActionListener(e -> payment = (String) pay.getSelectedItem());
         JPanel pp = Ui.transparent(new BorderLayout(8, 0));
         pp.add(Ui.label("Payment", Theme.body(), Theme.muted), BorderLayout.WEST); pp.add(pay, BorderLayout.CENTER);
-        foot.add(pp);
+        fadd(foot, pp);
 
-        foot.add(sum("Subtotal", Ui.money(sub), Theme.text));
+        fadd(foot, sum("Subtotal", Ui.money(sub), Theme.text));
         if (coupon) foot.add(sum("Coupon (10%)", "-" + Ui.money(discount), Theme.ACCENT));
-        foot.add(sum("Delivery", delivery == 0 ? "Free" : Ui.money(delivery), delivery == 0 ? Theme.ACCENT : Theme.text));
-        foot.add(sum("Tax (5%)", Ui.money(tax), Theme.text));
+        fadd(foot, sum("Delivery", delivery == 0 ? "Free" : Ui.money(delivery), delivery == 0 ? Theme.ACCENT : Theme.text));
+        fadd(foot, sum("Tax (5%)", Ui.money(tax), Theme.text));
         JPanel tot = Ui.transparent(new BorderLayout());
         tot.add(Ui.label("Total", Theme.font(Font.BOLD, 16f), Theme.text), BorderLayout.WEST);
         tot.add(Ui.label(Ui.money(total), Theme.font(Font.BOLD, 20f), Theme.text), BorderLayout.EAST);
-        foot.add(tot);
+        fadd(foot, tot);
 
         Btn place = new Btn("Place order  -  " + Ui.money(total), "check", Btn.Kind.PRIMARY);
         place.setPreferredSize(new Dimension(10, 46));
@@ -158,9 +160,15 @@ public final class CartDrawer extends JPanel {
                 render();
             }
         });
-        foot.add(place);
+        fadd(foot, place);
         host.add(foot, BorderLayout.SOUTH);
         relayout();
+    }
+
+    private static void fadd(JPanel p, JComponent c) {
+        c.setAlignmentX(LEFT_ALIGNMENT);
+        c.setMaximumSize(new Dimension(Integer.MAX_VALUE, Math.max(c.getPreferredSize().height, 22)));
+        p.add(c); p.add(Box.createVerticalStrut(8));
     }
 
     private void relayout() { host.revalidate(); host.repaint(); }

@@ -20,7 +20,9 @@ public class AccountPage extends JPanel {
         top.add(new Avatar(u.displayName(), 64));
         JPanel n = Ui.transparent(new GridLayout(2, 1));
         n.add(Ui.label(u.displayName(), Theme.font(Font.BOLD, 20f), Theme.text));
-        n.add(new Pill(u.isAdmin() ? "ADMINISTRATOR" : "CUSTOMER", u.isAdmin() ? Theme.VIOLET : Theme.ACCENT));
+        JPanel pw = Ui.transparent(new FlowLayout(FlowLayout.LEFT, 0, 4));
+        pw.add(new Pill(u.isAdmin() ? "ADMINISTRATOR" : "CUSTOMER", u.isAdmin() ? Theme.VIOLET : Theme.ACCENT));
+        n.add(pw);
         top.add(n);
         profile.add(top, BorderLayout.NORTH);
         JPanel d = Ui.transparent(new GridLayout(0, 1, 0, 12));

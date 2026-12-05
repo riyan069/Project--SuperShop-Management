@@ -94,7 +94,7 @@ public final class Tables {
             wrap.setOpaque(false);
             wrap.add(new Pill(String.valueOf(v), color.apply(String.valueOf(v))));
             p.setLayout(new GridBagLayout());
-            GridBagConstraints gc = new GridBagConstraints(); gc.anchor = GridBagConstraints.WEST; gc.insets = new Insets(0, 16, 0, 0);
+            GridBagConstraints gc = new GridBagConstraints(); gc.anchor = GridBagConstraints.WEST; gc.weightx = 1; gc.insets = new Insets(0, 16, 0, 0);
             p.add(new Pill(String.valueOf(v), color.apply(String.valueOf(v))), gc);
             return p;
         }

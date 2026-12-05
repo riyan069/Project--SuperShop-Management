@@ -72,7 +72,7 @@ public final class Charts {
                 String s = data.get(i).name();
                 g2.drawString(s, (float) (pts[i].x - fm.stringWidth(s) / 2.0), r.y + r.height + 24);
             }
-            Path2D curve = smooth(pts);
+            Path2D curve = smooth(pts, r.y + r.height);
             Shape oldClip = g2.getClip();
             g2.clip(new Rectangle2D.Double(0, 0, r.x + (r.width + 20) * progress, getHeight()));
             Path2D area = new Path2D.Double(curve);
@@ -111,12 +111,12 @@ public final class Charts {
         }
 
         /** Catmull-Rom -> cubic Bezier for a smooth line. */
-        private static Path2D smooth(Point2D.Double[] p) {
+        private static Path2D smooth(Point2D.Double[] p, double floor) {
             Path2D path = new Path2D.Double();
             path.moveTo(p[0].x, p[0].y);
             for (int i = 0; i < p.length - 1; i++) {
                 Point2D.Double p0 = p[Math.max(0, i - 1)], p1 = p[i], p2 = p[i + 1], p3 = p[Math.min(p.length - 1, i + 2)];
-                path.curveTo(p1.x + (p2.x - p0.x) / 6, p1.y + (p2.y - p0.y) / 6, p2.x - (p3.x - p1.x) / 6, p2.y - (p3.y - p1.y) / 6, p2.x, p2.y);
+                path.curveTo(p1.x + (p2.x - p0.x) / 6, Math.min(floor, p1.y + (p2.y - p0.y) / 6), p2.x - (p3.x - p1.x) / 6, Math.min(floor, p2.y - (p3.y - p1.y) / 6), p2.x, p2.y);
             }
             return path;
         }
@@ -139,7 +139,7 @@ public final class Charts {
                         if (lr.contains(e.getPoint())) idx = i;
                     }
                     if (idx == -1) {
-                        int s = Math.min(getHeight(), getWidth() / 2) - 20;
+                        int s = (int) Math.min(getHeight(), getWidth() * .42) - 20;
                         double cx = 10 + s / 2.0, cy = getHeight() / 2.0, dx = e.getX() - cx, dy = e.getY() - cy;
                         double dist = Math.hypot(dx, dy);
                         if (dist > s * .3 && dist < s / 2.0 + 6) {
@@ -155,7 +155,7 @@ public final class Charts {
         }
 
         private Rectangle legendRow(int i) {
-            int s = Math.min(getHeight(), getWidth() / 2) - 20;
+            int s = (int) Math.min(getHeight(), getWidth() * .42) - 20;
             int lx = s + 40;
             int top = (getHeight() - data.size() * 26) / 2;
             return new Rectangle(lx - 6, top + i * 26, getWidth() - lx, 26);
@@ -165,7 +165,7 @@ public final class Charts {
             if (data.isEmpty()) return;
             Graphics2D g2 = Ui.aa(g);
             double total = data.stream().mapToDouble(NamedValue::value).sum();
-            int s = Math.min(getHeight(), getWidth() / 2) - 20;
+            int s = (int) Math.min(getHeight(), getWidth() * .42) - 20;
             double x = 10, y = (getHeight() - s) / 2.0, start = 90;
             float thick = s * .16f;
             for (int i = 0; i < data.size(); i++) {
@@ -180,7 +180,10 @@ public final class Charts {
             }
             String big = hover >= 0 ? Ui.money(data.get(hover).value()) : Ui.money(total * progress);
             String cap = hover >= 0 ? data.get(hover).name() : centerCaption;
-            g2.setColor(Theme.text); g2.setFont(Theme.font(Font.BOLD, 17f));
+            g2.setColor(Theme.text);
+            float fs = 17f;
+            g2.setFont(Theme.font(Font.BOLD, fs));
+            while (g2.getFontMetrics().stringWidth(big) > s * .56 && fs > 10) g2.setFont(Theme.font(Font.BOLD, fs -= 1));
             FontMetrics fm = g2.getFontMetrics();
             g2.drawString(big, (float) (x + (s - fm.stringWidth(big)) / 2.0), (float) (y + s / 2.0 + 2));
             g2.setColor(Theme.muted); g2.setFont(Theme.small()); fm = g2.getFontMetrics();

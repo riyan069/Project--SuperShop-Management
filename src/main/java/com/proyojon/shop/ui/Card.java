@@ -33,7 +33,7 @@ public class Card extends JPanel {
     @Override protected void paintComponent(Graphics g) {
         Graphics2D g2 = Ui.aa(g);
         int x = SH, y = SH, w = getWidth() - 2 * SH, h = getHeight() - 2 * SH - 3;
-        if (!Theme.dark) Ui.shadow(g2, x, y, w, h, arc, 7 + (int) (lift * 4), 60 + (int) (lift * 40));
+        if (!Theme.dark) Ui.shadow(g2, x, y, w, h, arc, 7 + (int) (lift * 4), 34 + (int) (lift * 36));
         g2.setColor(Theme.surface);
         g2.fill(new RoundRectangle2D.Double(x, y, w, h, arc, arc));
         g2.setColor(Ui.lerp(Theme.border, Theme.ACCENT, lift * .8));

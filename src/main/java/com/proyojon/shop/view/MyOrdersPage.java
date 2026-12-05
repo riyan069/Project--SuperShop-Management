@@ -33,8 +33,9 @@ public class MyOrdersPage extends JPanel {
     private JComponent card(OrderRow o) {
         Card c = new Card(new BorderLayout(0, 12), 18);
         JPanel head = Ui.transparent(new BorderLayout());
-        JPanel l = Ui.transparent(new FlowLayout(FlowLayout.LEFT, 12, 0));
+        JPanel l = Ui.transparent(new FlowLayout(FlowLayout.LEFT, 0, 0));
         l.add(Ui.label("Order " + Ui.orderNo(o.id()), Theme.font(Font.BOLD, 16f), Theme.text));
+        l.add(Box.createHorizontalStrut(12));
         l.add(new Pill(o.status(), Pill.statusColor(o.status())));
         head.add(l, BorderLayout.WEST);
         head.add(Ui.label(Ui.money(o.total()), Theme.font(Font.BOLD, 18f), Theme.text), BorderLayout.EAST);

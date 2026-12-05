@@ -34,7 +34,8 @@ public final class ProductArt {
 
     /** Paints art into the given rectangle; {@code seed} varies the decoration per product. */
     public static void paint(Graphics2D g, String icon, int x, int y, int w, int h, int seed, double zoom) {
-        Color c = tint(icon);
+        float[] hsb = Color.RGBtoHSB(tint(icon).getRed(), tint(icon).getGreen(), tint(icon).getBlue(), null);
+        Color c = Color.getHSBColor((hsb[0] + ((seed * 7) % 9 - 4) * .018f + 1f) % 1f, hsb[1], hsb[2]);
         Shape oldClip = g.getClip();
         g.clipRect(x, y, w, h);
         g.setPaint(new GradientPaint(x, y, Ui.alpha(c, Theme.dark ? 120 : 70), x + w, y + h, Ui.alpha(c, Theme.dark ? 30 : 18)));
@@ -48,7 +49,10 @@ public final class ProductArt {
             double s = Math.min(box / img.getWidth(), box / img.getHeight());
             int iw = (int) (img.getWidth() * s), ih = (int) (img.getHeight() * s);
             g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
-            g.drawImage(img, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih, null);
+            var at = g.getTransform();
+            g.rotate(Math.toRadians(((seed * 5) % 9 - 4) * 3.0), x + w / 2.0, y + h / 2.0);
+            g.drawImage(img, x + (w - iw) / 2 + ((seed * 3) % 7 - 3) * 3, y + (h - ih) / 2, iw, ih, null);
+            g.setTransform(at);
         }
         g.setClip(oldClip);
     }

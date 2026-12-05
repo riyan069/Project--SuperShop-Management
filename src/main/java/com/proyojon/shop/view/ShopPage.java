@@ -170,8 +170,8 @@ public class ShopPage extends JPanel {
             g2.setFont(Theme.font(Font.BOLD, 28f)); g2.drawString("Fresh deals, delivered fast", 32, 62);
             g2.setColor(new Color(255, 255, 255, 220)); g2.setFont(Theme.font(Font.PLAIN, 14.5f));
             g2.drawString("Free delivery on orders over $50  -  7 aisles  -  one-tap checkout", 32, 92);
-            g2.setColor(new Color(255, 255, 255, 50)); g2.fillRoundRect(32, 108, 168, 26, 26, 26);
-            g2.setColor(Color.WHITE); g2.setFont(Theme.font(Font.BOLD, 12f)); g2.drawString("Use code PROYOJON10 *", 46, 125);
+            g2.setColor(new Color(255, 255, 255, 50)); g2.fillRoundRect(32, 108, 232, 26, 26, 26);
+            g2.setColor(Color.WHITE); g2.setFont(Theme.font(Font.BOLD, 12f)); g2.drawString("Use code PROYOJON10 for 10% off", 46, 125);
             g2.dispose();
         }
     }

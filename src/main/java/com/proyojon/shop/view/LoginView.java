@@ -107,11 +107,13 @@ public class LoginView extends JPanel {
             Card demo = new Card(new BorderLayout(0, 8), 12, 14);
             JLabel t = Ui.label("DEMO ACCESS  -  click to fill", Theme.font(Font.BOLD, 11f), Theme.muted);
             JPanel row = Ui.transparent(new GridLayout(1, 1));
+            row.setPreferredSize(new Dimension(10, 42));
             String du = admin ? "admin" : "demo", dp = admin ? "admin123" : "demo123";
             Btn fill = new Btn(du + "  /  " + dp, "tag", Btn.Kind.SECONDARY);
             fill.addActionListener(e -> { user.setText(du); pass.setText(dp); err.setText(" "); });
             row.add(fill);
             demo.add(t, BorderLayout.NORTH); demo.add(row, BorderLayout.CENTER);
+            demo.setMaximumSize(new Dimension(Integer.MAX_VALUE, 110));
             left(demo); f.add(demo);
         }
         formHost.add(f);

@@ -38,7 +38,7 @@ public class AdminOrdersPage extends JPanel {
         table.setComponentPopupMenu(menu);
 
         JPanel left = Ui.transparent(new FlowLayout(FlowLayout.LEFT, 12, 0));
-        left.add(filter); left.add(count);
+        left.add(filter);
         JPanel right = Ui.transparent(new FlowLayout(FlowLayout.RIGHT, 10, 0));
         right.add(view); right.add(status);
         JPanel bar = Ui.transparent(new BorderLayout());
@@ -46,10 +46,14 @@ public class AdminOrdersPage extends JPanel {
         add(bar, BorderLayout.NORTH);
 
         table.getColumnModel().getColumn(6).setCellRenderer(new Tables.PillCol(Pill::statusColor));
-        table.getColumnModel().getColumn(0).setPreferredWidth(90);
+        table.getColumnModel().getColumn(0).setPreferredWidth(80);
+        table.getColumnModel().getColumn(1).setPreferredWidth(190);
+        table.getColumnModel().getColumn(3).setPreferredWidth(60);
+        table.getColumnModel().getColumn(4).setPreferredWidth(150);
         table.getColumnModel().getColumn(2).setPreferredWidth(180);
         table.addMouseListener(new MouseAdapter() { @Override public void mouseClicked(MouseEvent e) { if (e.getClickCount() == 2) details(); } });
         add(Tables.wrap(table), BorderLayout.CENTER);
+        add(count, BorderLayout.SOUTH);
         load();
     }
 

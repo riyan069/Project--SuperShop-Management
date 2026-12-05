@@ -36,7 +36,7 @@ public class AdminProductsPage extends JPanel {
         search.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Search by name or SKU...");
         search.putClientProperty(FlatClientProperties.TEXT_FIELD_LEADING_ICON, Icons.of("search", 16, Theme.muted));
         search.putClientProperty(FlatClientProperties.TEXT_FIELD_SHOW_CLEAR_BUTTON, true);
-        search.setPreferredSize(new Dimension(320, 42));
+        search.setPreferredSize(new Dimension(260, 42));
         search.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
             public void insertUpdate(javax.swing.event.DocumentEvent e) { debounce.restart(); }
             public void removeUpdate(javax.swing.event.DocumentEvent e) { debounce.restart(); }
@@ -49,14 +49,14 @@ public class AdminProductsPage extends JPanel {
         Btn add = new Btn("Add product", "plus", Btn.Kind.PRIMARY);
         Btn edit = new Btn("Edit", "edit", Btn.Kind.SECONDARY);
         Btn del = new Btn("Delete", "trash", Btn.Kind.DANGER);
-        Btn csv = new Btn("Export CSV", "download", Btn.Kind.SECONDARY);
+        Btn csv = new Btn("Export", "download", Btn.Kind.SECONDARY);
         add.addActionListener(e -> openDialog(null));
         edit.addActionListener(e -> editSelected());
         del.addActionListener(e -> deleteSelected());
         csv.addActionListener(e -> export());
 
         JPanel left = Ui.transparent(new FlowLayout(FlowLayout.LEFT, 10, 0));
-        left.add(search); left.add(filter); left.add(count);
+        left.add(search); left.add(filter);
         JPanel right = Ui.transparent(new FlowLayout(FlowLayout.RIGHT, 10, 0));
         right.add(csv); right.add(edit); right.add(del); right.add(add);
         JPanel bar = Ui.transparent(new BorderLayout());
@@ -80,6 +80,7 @@ public class AdminProductsPage extends JPanel {
         menu.add(mi); menu.add(md);
         table.setComponentPopupMenu(menu);
         add(Tables.wrap(table), BorderLayout.CENTER);
+        add(count, BorderLayout.SOUTH);
         load();
     }
 
