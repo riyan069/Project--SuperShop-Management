@@ -1,0 +1,12 @@
+flowchart TD
+    S(["●"]) --> A["Open storefront: search, filter by category, sort"]
+    A --> B["Select a product"]
+    B --> C{"In stock?"}
+    C -- No --> A
+    C -- Yes --> D["Add to cart (quantity capped by stock)<br/>toast shown, cart badge updated"]
+    D --> E{"Keep shopping?"}
+    E -- Yes --> A
+    E -- No --> F["Open cart: change quantity, remove, apply coupon, choose payment"]
+    F --> G["Place order (checkout activity)"]
+    G --> H["Track order in My Orders"]
+    H --> Z(["◉"])

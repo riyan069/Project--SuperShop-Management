@@ -1,0 +1,10 @@
+flowchart TD
+    S(["●"]) --> A["Customer presses Place order"]
+    A --> B{"Cart empty?"}
+    B -- Yes --> X["Show error"] --> Z
+    B -- No --> C["BEGIN transaction<br/>for each cart line:<br/>UPDATE stock = stock - qty WHERE stock >= qty"]
+    C --> D{"Every stock update<br/>succeeded?"}
+    D -- No --> R["ROLLBACK, show error toast"] --> Z
+    D -- Yes --> E["INSERT order (PROCESSING) + order_items<br/>DELETE cart_items, COMMIT"]
+    E --> F["Show success view + confetti,<br/>refresh cart badge"]
+    F --> Z(["◉"])

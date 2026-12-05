@@ -1,0 +1,28 @@
+sequenceDiagram
+    autonumber
+    actor A as Administrator
+    participant AP as AdminProductsPage
+    participant D as Product dialog
+    participant CAT as Repo.Catalog
+    participant DB as H2 Database
+    A->>AP: click "Add product" (or select a row + Edit)
+    AP->>D: open modal form (pre-filled when editing)
+    A->>D: fill name, category, price, stock, SKU, description
+    A->>D: press Save
+    D->>D: validate (name required, price > 0, stock >= 0)
+    alt invalid
+        D-->>A: inline error message
+    else valid
+        D->>CAT: save(Product)  (id = 0 -> INSERT, else UPDATE)
+        CAT->>DB: INSERT / UPDATE products
+        DB-->>CAT: ok
+        D-->>AP: close dialog
+        AP->>CAT: search(...) reload table
+        AP-->>A: success toast + refreshed table
+    end
+    A->>AP: select row, click Delete
+    AP-->>A: confirmation dialog
+    A->>AP: confirm
+    AP->>CAT: delete(id)
+    CAT->>DB: DELETE FROM products WHERE id=? (cart rows cascade, order_items.product_id set NULL)
+    AP-->>A: toast "Product deleted"

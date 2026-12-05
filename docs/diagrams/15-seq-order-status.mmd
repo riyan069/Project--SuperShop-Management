@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    actor A as Administrator
+    participant OP as AdminOrdersPage
+    participant OR as Repo.Orders
+    participant DB as H2 Database
+    A->>OP: open Orders page
+    OP->>OR: list(0)  (all customers)
+    OR->>DB: SELECT orders JOIN users + item count
+    DB-->>OR: rows
+    OR-->>OP: List<OrderRow>
+    A->>OP: filter by status (optional)
+    A->>OP: select an order, click "Update status", pick new status
+    OP->>OR: setStatus(orderId, status)
+    OR->>DB: UPDATE orders SET status=? WHERE id=?
+    OP->>OR: list(0) reload
+    OP-->>A: toast "Order #1xxx marked shipped"
+    A->>OP: double-click order
+    OP->>OR: items(orderId)
+    OR-->>OP: line items
+    OP-->>A: details dialog

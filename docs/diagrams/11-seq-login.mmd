@@ -1,0 +1,29 @@
+sequenceDiagram
+    autonumber
+    actor U as User
+    participant LV as LoginView
+    participant R as Repo.Users
+    participant S as Security
+    participant DB as H2 Database
+    participant A as App
+    U->>LV: enter username + password, choose role, press Sign in
+    LV->>LV: validate non-empty input
+    alt input empty
+        LV-->>U: inline error + shake animation
+    else input present
+        LV->>R: login(username, password, admin?)
+        R->>DB: SELECT * FROM users WHERE LOWER(username)=LOWER(?) AND role=?
+        DB-->>R: row (pass_hash) or empty
+        alt user found
+            R->>S: verify(password, pass_hash)
+            S-->>R: true / false
+        end
+        R-->>LV: Optional<User>
+        alt authenticated
+            LV->>A: showShell(user)
+            A->>A: navigate(new Shell(user)) with fade transition
+            A-->>U: dashboard (admin) or storefront (customer)
+        else rejected
+            LV-->>U: "Invalid credentials" + shake
+        end
+    end

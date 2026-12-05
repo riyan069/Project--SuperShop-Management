@@ -1,0 +1,16 @@
+flowchart TD
+    S(["●"]) --> A["Open application"]
+    A --> B{"Has an account?"}
+    B -- No --> C["Enter name, email, username and password"]
+    C --> D{"Input valid and<br/>username free?"}
+    D -- No --> E["Show inline error"] --> C
+    D -- Yes --> F["Create user (PBKDF2 hash stored)"]
+    B -- Yes --> G["Choose role tab, enter username and password"]
+    F --> H
+    G --> H{"Credentials valid<br/>for chosen role?"}
+    H -- No --> I["Show error + shake animation"] --> G
+    H -- Yes --> J{"Role"}
+    J -- Admin --> K["Open admin dashboard"]
+    J -- Customer --> L["Open storefront"]
+    K --> Z(["◉"])
+    L --> Z

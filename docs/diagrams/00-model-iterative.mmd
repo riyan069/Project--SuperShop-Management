@@ -1,0 +1,8 @@
+flowchart LR
+    P["1. Plan<br/>scope of the increment"] --> R["2. Requirements<br/>analysis"]
+    R --> D["3. Design<br/>architecture + UI"]
+    D --> I["4. Implement<br/>code + commit"]
+    I --> T["5. Test<br/>run + screenshots"]
+    T --> V{"6. Review<br/>defects or<br/>new needs?"}
+    V -- "next increment" --> P
+    V -- "release" --> Z(["Release<br/>v2.0"])

@@ -1,0 +1,98 @@
+classDiagram
+    direction TB
+    class Main {
+        +main(String[]) void
+    }
+    class App {
+        +JFrame frame$
+        +User user$
+        +start() void$
+        +navigate(Supplier) void$
+        +showLogin() void$
+        +showShell(User) void$
+        +toggleTheme() void$
+    }
+    class FadePane {
+        +show(JComponent) void
+    }
+    class LoginView {
+        -boolean admin
+        -boolean register
+        -buildForm() void
+    }
+    class Shell {
+        -User user
+        -List~Nav~ navs
+        -go(key, animate) void
+        +refreshCart() void
+        +reset()$ void
+    }
+    class ShopPage {
+        -int category
+        -String sort
+        -load() void
+        -add(Product) void
+    }
+    class ProductCard
+    class CartDrawer {
+        -boolean coupon
+        -String payment
+        +open(anchor, user, onChange, onViewOrders)$ void
+        -render() void
+        -success(orderId, lines, total) void
+    }
+    class MyOrdersPage
+    class AccountPage
+    class AdminDashboardPage
+    class AdminProductsPage {
+        -openDialog(Product) void
+        -export() void
+    }
+    class AdminOrdersPage {
+        -setStatus(String) void
+        -details() void
+    }
+    class AdminCustomersPage
+    class Card
+    class Btn {
+        <<enum Kind>>
+        PRIMARY SECONDARY GHOST DANGER
+    }
+    class Charts {
+        Line
+        Donut
+        Bars
+    }
+    class Toast
+    class Confetti
+    class Theme {
+        +boolean dark$
+        +apply(boolean) void$
+    }
+    class JPanel
+    class JComponent
+    Main --> App
+    App --> FadePane : root content
+    App --> LoginView
+    App --> Shell
+    Shell --> ShopPage
+    Shell --> MyOrdersPage
+    Shell --> AccountPage
+    Shell --> AdminDashboardPage
+    Shell --> AdminProductsPage
+    Shell --> AdminOrdersPage
+    Shell --> AdminCustomersPage
+    Shell --> CartDrawer : opens
+    ShopPage *-- ProductCard
+    ProductCard --|> Card
+    Card --|> JPanel
+    Btn --|> JComponent
+    LoginView --|> JPanel
+    Shell --|> JPanel
+    ShopPage --|> JPanel
+    AdminDashboardPage --> Charts
+    CartDrawer --> Confetti
+    ShopPage --> Toast
+    FadePane --|> JPanel
+    LoginView --> Theme
+    App --> Theme

@@ -1,0 +1,12 @@
+flowchart TD
+    S(["●"]) --> A["Administrator signs in and opens Orders"]
+    A --> B["System lists all orders (newest first)"]
+    B --> C{"Filter by status?"}
+    C -- Yes --> D["Apply status filter"] --> E
+    C -- No --> E["Select an order"]
+    E --> F{"Action"}
+    F -- View details --> G["Show line items dialog"] --> Z
+    F -- Update status --> H["Choose new status:<br/>Processing / Shipped / Delivered / Cancelled"]
+    H --> I["UPDATE orders SET status"]
+    I --> J["Reload table, show success toast"]
+    J --> Z(["◉"])

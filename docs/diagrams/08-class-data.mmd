@@ -1,0 +1,151 @@
+classDiagram
+    direction LR
+    class Models {
+        <<final utility>>
+    }
+    class User {
+        <<record>>
+        +int id
+        +String username
+        +String fullName
+        +String email
+        +String role
+        +LocalDateTime createdAt
+        +isAdmin() boolean
+        +displayName() String
+    }
+    class Category {
+        <<record>>
+        +int id
+        +String name
+        +String icon
+    }
+    class Product {
+        <<record>>
+        +int id
+        +String name
+        +int categoryId
+        +String categoryName
+        +String categoryIcon
+        +double price
+        +int stock
+        +String sku
+        +String description
+    }
+    class CartLine {
+        <<record>>
+        +Product product
+        +int qty
+        +total() double
+    }
+    class OrderRow {
+        <<record>>
+        +int id
+        +int userId
+        +String customer
+        +double total
+        +String payment
+        +String status
+        +LocalDateTime createdAt
+        +int itemCount
+    }
+    class OrderItem {
+        <<record>>
+        +String name
+        +double price
+        +int qty
+    }
+    class CustomerRow {
+        <<record>>
+        +User user
+        +int orders
+        +double spent
+    }
+    class Kpis {
+        <<record>>
+        +double revenue
+        +int orders
+        +int customers
+        +int products
+        +int lowStock
+    }
+    class NamedValue {
+        <<record>>
+        +String name
+        +double value
+    }
+    class Repo {
+        <<final>>
+        +int LOW_STOCK$
+    }
+    class Users {
+        <<static nested>>
+        +login(username, password, admin) Optional~User~
+        +register(username, password, fullName, email) String
+        +changePassword(userId, old, new) boolean
+        +customers() List~CustomerRow~
+    }
+    class Catalog {
+        <<static nested>>
+        +categories() List~Category~
+        +search(categoryId, text, sort) List~Product~
+        +save(Product) void
+        +delete(id) void
+    }
+    class Cart {
+        <<static nested>>
+        +lines(userId) List~CartLine~
+        +count(userId) int
+        +add(userId, productId, qty) boolean
+        +setQty(userId, productId, qty) void
+    }
+    class Orders {
+        <<static nested>>
+        +STATUSES$ String[]
+        +list(userId) List~OrderRow~
+        +items(orderId) List~OrderItem~
+        +setStatus(orderId, status) void
+        +checkout(userId, payment, total) int
+    }
+    class Stats {
+        <<static nested>>
+        +kpis() Kpis
+        +revenueByDay(days) List~NamedValue~
+        +salesByCategory() List~NamedValue~
+        +topProducts(n) List~NamedValue~
+        +lowStock(n) List~Product~
+    }
+    class Security {
+        <<final>>
+        +hash(password) String
+        +verify(password, stored) boolean
+    }
+    class Db {
+        <<final>>
+        +get() Connection
+        +init() void
+        -seed(Connection) void
+    }
+    Models *-- User
+    Models *-- Category
+    Models *-- Product
+    Models *-- CartLine
+    Models *-- OrderRow
+    Models *-- OrderItem
+    Models *-- CustomerRow
+    Models *-- Kpis
+    Models *-- NamedValue
+    CartLine o-- Product
+    CustomerRow o-- User
+    Repo *-- Users
+    Repo *-- Catalog
+    Repo *-- Cart
+    Repo *-- Orders
+    Repo *-- Stats
+    Users ..> Security : hashes / verifies
+    Users ..> Db : get()
+    Catalog ..> Db
+    Cart ..> Db
+    Orders ..> Db
+    Stats ..> Db
+    Orders ..> Cart : reads lines

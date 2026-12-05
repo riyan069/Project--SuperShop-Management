@@ -1,0 +1,29 @@
+sequenceDiagram
+    autonumber
+    actor C as Customer
+    participant CD as CartDrawer
+    participant OR as Repo.Orders
+    participant DB as H2 Database
+    participant CF as Confetti
+    C->>CD: open cart, optionally apply coupon, choose payment
+    CD->>CD: compute subtotal, discount, delivery, tax, total
+    C->>CD: press "Place order"
+    CD->>OR: checkout(userId, payment, total)
+    OR->>DB: setAutoCommit(false)  (BEGIN)
+    OR->>DB: read cart lines
+    loop each cart line
+        OR->>DB: UPDATE products SET stock = stock - qty WHERE id=? AND stock >= qty
+        DB-->>OR: rows updated
+        alt 0 rows updated (insufficient stock)
+            OR->>DB: ROLLBACK
+            OR-->>CD: IllegalStateException("Not enough stock for ...")
+            CD-->>C: error toast, cart re-rendered
+        end
+    end
+    OR->>DB: INSERT INTO orders (status = PROCESSING)
+    OR->>DB: INSERT INTO order_items (name, price, qty snapshot) for every line
+    OR->>DB: DELETE FROM cart_items WHERE user_id=?
+    OR->>DB: COMMIT
+    OR-->>CD: orderId
+    CD->>CF: burst()
+    CD-->>C: success view: order number, total, "Track my order"

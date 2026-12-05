@@ -1,0 +1,27 @@
+sequenceDiagram
+    autonumber
+    actor C as Customer
+    participant SP as ShopPage
+    participant CR as Repo.Cart
+    participant DB as H2 Database
+    participant T as Toast
+    participant SH as Shell (cart badge)
+    C->>SP: click "+" on a product card
+    SP->>CR: add(userId, productId, 1)
+    CR->>DB: SELECT stock FROM products WHERE id=?
+    DB-->>CR: stock
+    CR->>DB: SELECT qty FROM cart_items WHERE user_id=? AND product_id=?
+    DB-->>CR: current qty (or none)
+    CR->>CR: want = min(stock, have + 1)
+    alt want > have
+        CR->>DB: MERGE INTO cart_items ... VALUES (?,?,want)
+        CR-->>SP: true
+        SP->>T: ok("<name> added to cart")
+    else already at stock limit
+        CR-->>SP: false
+        SP->>T: err("No more stock available")
+    end
+    SP->>SH: refreshCart()
+    SH->>CR: count(userId)
+    CR-->>SH: total quantity
+    SH-->>C: badge count animates ("pop")
