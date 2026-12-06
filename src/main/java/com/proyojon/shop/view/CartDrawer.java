@@ -36,8 +36,8 @@ public final class CartDrawer extends JPanel {
         lp.add(d, Integer.valueOf(JLayeredPane.PALETTE_LAYER + 1));
         d.render();
         d.validate();
-        Anim.run(340, p -> { d.setLocation((int) (lp.getWidth() - WIDTH * p), 0); d.scrim.repaint(); });
-        d.alpha = 0; Anim.run(340, p -> { d.alpha = p; d.scrim.repaint(); });
+        d.alpha = 0;
+        Anim.run(340, p -> { d.setLocation((int) (lp.getWidth() - WIDTH * p), 0); d.alpha = p; d.scrim.repaint(); });
     }
 
     private double alpha;
@@ -67,8 +67,8 @@ public final class CartDrawer extends JPanel {
     private void close() {
         Anim.run(260, p -> { setLocation((int) (layer.getWidth() - WIDTH * (1 - p)), 0); alpha = 1 - p; scrim.repaint(); }, () -> {
             layer.remove(this); layer.remove(scrim); layer.repaint();
+            onChange.run();
         });
-        onChange.run();
     }
 
     // ---------------------------------------------------------------- main view

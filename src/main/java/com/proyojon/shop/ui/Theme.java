@@ -22,21 +22,12 @@ public final class Theme {
     public static final Color VIOLET = new Color(0x8B5CF6);
     public static final Color[] PALETTE = {ACCENT, INFO, WARN, VIOLET, new Color(0xEC4899), new Color(0x06B6D4), new Color(0xF97316)};
 
-    public static void apply(boolean useDark) {
-        dark = useDark;
-        if (useDark) {
-            bg = new Color(0x0B1220); surface = new Color(0x121A2B); surface2 = new Color(0x1A2438);
-            border = new Color(0x263248); text = new Color(0xE6EDF7); muted = new Color(0x8A99B2);
-        } else {
-            bg = new Color(0xF3F6FA); surface = Color.WHITE; surface2 = new Color(0xF1F5F9);
-            border = new Color(0xE2E8F0); text = new Color(0x0F172A); muted = new Color(0x64748B);
-        }
+    private static boolean inited;
+    private static void init() {
+        if (inited) return;
+        inited = true;
         FlatInterFont.install();
         FlatLaf.setPreferredFontFamily(FlatInterFont.FAMILY);
-        FlatLaf.setGlobalExtraDefaults(Map.of(
-                "@accentColor", "#10B981",
-                "@background", hex(surface),
-                "@foreground", hex(text)));
         UIManager.put("Component.arc", 12);
         UIManager.put("Button.arc", 12);
         UIManager.put("TextComponent.arc", 12);
@@ -57,6 +48,22 @@ public final class Theme {
         UIManager.put("TextField.margin", new Insets(6, 10, 6, 10));
         UIManager.put("PasswordField.margin", new Insets(6, 10, 6, 10));
         UIManager.put("Spinner.padding", new Insets(6, 10, 6, 10));
+    }
+
+    public static void apply(boolean useDark) {
+        dark = useDark;
+        if (useDark) {
+            bg = new Color(0x0B1220); surface = new Color(0x121A2B); surface2 = new Color(0x1A2438);
+            border = new Color(0x263248); text = new Color(0xE6EDF7); muted = new Color(0x8A99B2);
+        } else {
+            bg = new Color(0xF3F6FA); surface = Color.WHITE; surface2 = new Color(0xF1F5F9);
+            border = new Color(0xE2E8F0); text = new Color(0x0F172A); muted = new Color(0x64748B);
+        }
+        init();
+        FlatLaf.setGlobalExtraDefaults(Map.of(
+                "@accentColor", "#10B981",
+                "@background", hex(surface),
+                "@foreground", hex(text)));
         try {
             if (useDark) {
                 UIManager.setLookAndFeel(new FlatDarkLaf());

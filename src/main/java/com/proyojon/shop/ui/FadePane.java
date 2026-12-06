@@ -9,26 +9,42 @@ public class FadePane extends JPanel {
     private BufferedImage ghost;
     private float alpha;
     private int slide;
+    private boolean slideUp = true;
     private Timer timer;
 
     public FadePane() { super(new BorderLayout()); setOpaque(true); }
 
-    public void show(JComponent next) {
-        if (timer != null) timer.stop();
-        ghost = null;
+    private BufferedImage snapshot() {
         Component old = getComponentCount() > 0 ? getComponent(0) : null;
-        if (old != null && getWidth() > 0 && getHeight() > 0 && isShowing()) {
-            ghost = new BufferedImage(getWidth(), getHeight(), BufferedImage.TYPE_INT_ARGB);
-            Graphics2D g = ghost.createGraphics();
-            old.paint(g);
-            g.dispose();
-        }
+        if (old == null || getWidth() <= 0 || getHeight() <= 0 || !isShowing()) return null;
+        GraphicsConfiguration gc = getGraphicsConfiguration();
+        BufferedImage img = gc != null ? gc.createCompatibleImage(getWidth(), getHeight(), Transparency.TRANSLUCENT)
+                : new BufferedImage(getWidth(), getHeight(), BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g = img.createGraphics();
+        old.paint(g);
+        g.dispose();
+        return img;
+    }
+
+    /** Captures the current content and removes it, so a theme/L&F change never has to touch the old view. */
+    public void freeze() {
+        if (timer != null) timer.stop();
+        ghost = snapshot();
+        removeAll();
+    }
+
+    public void show(JComponent next) { show(next, true); }
+
+    public void show(JComponent next, boolean slideUp) {
+        if (timer != null) timer.stop();
+        if (getComponentCount() > 0) ghost = snapshot();   // otherwise keep a ghost taken by freeze()
         removeAll();
         add(next, BorderLayout.CENTER);
-        revalidate();
+        validate();
+        this.slideUp = slideUp;
         if (ghost == null) { repaint(); return; }
-        alpha = 1;
-        timer = Anim.run(320, p -> { alpha = (float) (1 - p); slide = (int) (-14 * p); repaint(); }, () -> { ghost = null; repaint(); });
+        alpha = 1; slide = 0;
+        timer = Anim.run(320, p -> { alpha = (float) (1 - p); slide = slideUp ? (int) (-14 * p) : 0; repaint(); }, () -> { ghost = null; repaint(); });
     }
 
     @Override public void paint(Graphics g) {

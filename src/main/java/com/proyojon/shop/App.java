@@ -2,6 +2,7 @@ package com.proyojon.shop;
 
 import com.proyojon.shop.data.Db;
 import com.proyojon.shop.data.Models.User;
+import com.proyojon.shop.ui.Anim;
 import com.proyojon.shop.ui.FadePane;
 import com.proyojon.shop.ui.ProductArt;
 import com.proyojon.shop.ui.Theme;
@@ -47,8 +48,13 @@ public final class App {
     public static void showShell(User u) { user = u; navigate(() -> new Shell(u)); }
 
     public static void toggleTheme() {
+        root.freeze();                       // snapshot the old theme first
         Theme.apply(!Theme.dark);
         SwingUtilities.updateComponentTreeUI(frame);
-        navigate(current);
+        root.setBackground(Theme.bg);
+        JComponent next;
+        Anim.quiet = true;                   // no entrance animations replaying under the cross-fade
+        try { next = current.get(); } finally { Anim.quiet = false; }
+        root.show(next, false);
     }
 }
